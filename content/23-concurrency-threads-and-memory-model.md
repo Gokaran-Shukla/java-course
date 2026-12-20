@@ -183,6 +183,104 @@ Which statements are true?
 > A static synchronized method locks the `Class` object. Unsynchronized methods ignore the lock entirely.
 :::
 
+:::exercise A thread-safe statistics accumulator
+Write `final class SafeStats` that many threads can update concurrently: `void add(double x)`, `long count()`, `double mean()` (`NaN` when empty) and `double max()` (`-Infinity` when empty), plus `Snapshot snapshot()` returning a `record Snapshot(long count, double mean, double max)` whose three values are **consistent with each other** (taken at one moment). Use `synchronized`.
+
+```java starter
+record Snapshot(long count, double mean, double max) {}
+
+final class SafeStats {
+    void add(double x) {
+    }
+
+    long count() {
+        return 0;
+    }
+
+    double mean() {
+        return 0;
+    }
+
+    double max() {
+        return 0;
+    }
+
+    Snapshot snapshot() {
+        return null;
+    }
+}
+```
+
+```java solution
+record Snapshot(long count, double mean, double max) {}
+
+final class SafeStats {
+    private final Object lock = new Object();
+    private long count;
+    private double sum;
+    private double max = Double.NEGATIVE_INFINITY;
+
+    void add(double x) {
+        synchronized (lock) {
+            count++;
+            sum += x;
+            if (x > max) {
+                max = x;
+            }
+        }
+    }
+
+    long count() {
+        synchronized (lock) {
+            return count;
+        }
+    }
+
+    double mean() {
+        synchronized (lock) {
+            return count == 0 ? Double.NaN : sum / count;
+        }
+    }
+
+    double max() {
+        synchronized (lock) {
+            return max;
+        }
+    }
+
+    Snapshot snapshot() {
+        synchronized (lock) {
+            return new Snapshot(count, count == 0 ? Double.NaN : sum / count, max);
+        }
+    }
+}
+```
+
+```java tests
+import java.util.ArrayList;
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        Check.ok("empty", () -> { SafeStats s = new SafeStats(); return s.count() == 0 && Double.isNaN(s.mean()) && s.max() == Double.NEGATIVE_INFINITY; });
+        Check.eq("single thread", () -> { SafeStats s = new SafeStats(); s.add(2); s.add(4); s.add(9); return s.snapshot(); }, new Snapshot(3, 5.0, 9.0));
+        Check.ok("8 threads × 100 000 adds lose nothing", () -> {
+            SafeStats s = new SafeStats();
+            List<Thread> ts = new ArrayList<>();
+            for (int t = 0; t < 8; t++) { final int id = t; ts.add(new Thread(() -> { for (int i = 0; i < 100_000; i++) s.add(id); })); }
+            ts.forEach(Thread::start);
+            for (Thread t : ts) { try { t.join(); } catch (InterruptedException e) { return false; } }
+            Snapshot snap = s.snapshot();
+            return snap.count() == 800_000 && Math.abs(snap.mean() - 3.5) < 1e-9 && snap.max() == 7;
+        });
+        Check.done();
+    }
+}
+```
+
+**Line by line.** The three fields together form one piece of state with an invariant (mean = sum / count), so every method touches them under the **same** lock, readers included: without the lock, a reader could see the new `count` with the old `sum`. `snapshot()` reads all three in one critical section, so the record is consistent; calling `count()`, `mean()` and `max()` one after another could interleave with `add`s from other threads. The lock is a private object, so no outside code can hold it and interfere.
+:::
+
 ## 23.4 The Java Memory Model
 
 The **Java Memory Model** (JMM, JSR 133, Java 5) specifies when a write by one thread is guaranteed to be visible to a read by another. The key concept is **happens-before**: if action X happens-before action Y, then X's effects are visible to Y. Within one thread, each action happens-before the next one in program order. Across threads, happens-before is established by:

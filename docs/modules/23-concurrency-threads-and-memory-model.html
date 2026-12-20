@@ -33,7 +33,7 @@
   <main class="content" id="main">
 <article class="module" data-module="23-concurrency-threads-and-memory-model">
   <div class="module-hero">
-    <div class="kicker">Module 23 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 11 h</span><span class="pill">4 quizzes</span><span class="pill">1 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <div class="kicker">Module 23 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 11 h</span><span class="pill">4 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
     <h1>Concurrency I: Threads, Locks and the Memory Model</h1>
     <p class="lede">Why concurrency is hard; creating, starting, joining and interrupting threads; race conditions and lost updates, with an interactive scheduler; atomicity, visibility and ordering; synchronized blocks and methods, monitors and reentrancy; the Java Memory Model and the happens-before relation; volatile and safe publication; immutability and thread confinement as the easiest thread safety; atomic variables, compare-and-set, LongAdder; ReentrantLock, tryLock, conditions, ReadWriteLock and StampedLock; deadlock, livelock and starvation, with lock ordering and timeouts; wait/notify and why to prefer higher-level tools; false sharing. Project: a concurrent bank with thousands of simultaneous transfers, deadlock-free locking, invariant checking under stress, and a comparison of locking strategies.</p>
     <div class="mod-score" data-mod="23-concurrency-threads-and-memory-model"></div>
@@ -298,6 +298,166 @@ class Main {
 <li>Lock on a private final object, not on <code>this</code> of a public class or on a <code>String</code> literal (other code could lock the same object).</li>
 </ul>
 <div class="quiz" data-qid="23-concurrency-threads-and-memory-model-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="23-concurrency-threads-and-memory-model-q2"><span class="opt-text">Two <code>synchronized</code> methods of the same object can't run at the same time in different threads</span></label><label class="opt" data-correct="0"><input type="checkbox" name="23-concurrency-threads-and-memory-model-q2"><span class="opt-text">A <code>synchronized</code> method blocks all other methods of the object, including unsynchronized ones</span></label><label class="opt" data-correct="1"><input type="checkbox" name="23-concurrency-threads-and-memory-model-q2"><span class="opt-text">Reading a shared field without synchronisation may see a stale value forever</span></label><label class="opt" data-correct="1"><input type="checkbox" name="23-concurrency-threads-and-memory-model-q2"><span class="opt-text">A thread holding a lock can re-enter another block synchronized on the same lock</span></label><label class="opt" data-correct="0"><input type="checkbox" name="23-concurrency-threads-and-memory-model-q2"><span class="opt-text"><code>synchronized</code> on a <code>static</code> method locks the instance</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A static synchronized method locks the <code>Class</code> object. Unsynchronized methods ignore the lock entirely.</p></div></div>
+<div class="exercise" data-eid="23-concurrency-threads-and-memory-model-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A thread-safe statistics accumulator</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>final class SafeStats</code> that many threads can update concurrently: <code>void add(double x)</code>, <code>long count()</code>, <code>double mean()</code> (<code>NaN</code> when empty) and <code>double max()</code> (<code>-Infinity</code> when empty), plus <code>Snapshot snapshot()</code> returning a <code>record Snapshot(long count, double mean, double max)</code> whose three values are <strong>consistent with each other</strong> (taken at one moment). Use <code>synchronized</code>.</p></div><textarea class="ex-starter" hidden>record Snapshot(long count, double mean, double max) {}
+
+final class SafeStats {
+    void add(double x) {
+    }
+
+    long count() {
+        return 0;
+    }
+
+    double mean() {
+        return 0;
+    }
+
+    double max() {
+        return 0;
+    }
+
+    Snapshot snapshot() {
+        return null;
+    }
+}</textarea><textarea class="ex-tests" hidden>import java.util.ArrayList;
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        Check.ok(&quot;empty&quot;, () -&gt; { SafeStats s = new SafeStats(); return s.count() == 0 &amp;&amp; Double.isNaN(s.mean()) &amp;&amp; s.max() == Double.NEGATIVE_INFINITY; });
+        Check.eq(&quot;single thread&quot;, () -&gt; { SafeStats s = new SafeStats(); s.add(2); s.add(4); s.add(9); return s.snapshot(); }, new Snapshot(3, 5.0, 9.0));
+        Check.ok(&quot;8 threads × 100 000 adds lose nothing&quot;, () -&gt; {
+            SafeStats s = new SafeStats();
+            List&lt;Thread&gt; ts = new ArrayList&lt;&gt;();
+            for (int t = 0; t &lt; 8; t++) { final int id = t; ts.add(new Thread(() -&gt; { for (int i = 0; i &lt; 100_000; i++) s.add(id); })); }
+            ts.forEach(Thread::start);
+            for (Thread t : ts) { try { t.join(); } catch (InterruptedException e) { return false; } }
+            Snapshot snap = s.snapshot();
+            return snap.count() == 800_000 &amp;&amp; Math.abs(snap.mean() - 3.5) &lt; 1e-9 &amp;&amp; snap.max() == 7;
+        });
+        Check.done();
+    }
+}</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled and run with javac/java (JDK 25) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 checks your code must pass</summary><div class="answer-body"><ul><li><code>empty</code></li><li><code>single thread</code></li><li><code>8 threads × 100 000 adds lose nothing</code></li></ul><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">ok</span><span class="p">(</span><span class="s">"empty"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SafeStats</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SafeStats</span><span class="p">();</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">count</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">Double</span><span class="p">.</span><span class="na">isNaN</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">mean</span><span class="p">())</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">max</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Double</span><span class="p">.</span><span class="na">NEGATIVE_INFINITY</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"single thread"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SafeStats</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SafeStats</span><span class="p">();</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="mi">9</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">snapshot</span><span class="p">();</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Snapshot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">9.0</span><span class="p">));</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">ok</span><span class="p">(</span><span class="s">"8 threads × 100 000 adds lose nothing"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">SafeStats</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SafeStats</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Thread</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w"> </span><span class="n">t</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span><span class="w"> </span><span class="n">ts</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100_000</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">id</span><span class="p">);</span><span class="w"> </span><span class="p">}));</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="n">ts</span><span class="p">.</span><span class="na">forEach</span><span class="p">(</span><span class="n">Thread</span><span class="p">::</span><span class="n">start</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Thread</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">join</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">InterruptedException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="n">Snapshot</span><span class="w"> </span><span class="n">snap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">snapshot</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">snap</span><span class="p">.</span><span class="na">count</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">800_000</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">abs</span><span class="p">(</span><span class="n">snap</span><span class="p">.</span><span class="na">mean</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1e-9</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">snap</span><span class="p">.</span><span class="na">max</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">});</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">done</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>import java.util.ArrayList;
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        Check.ok(&quot;empty&quot;, () -&gt; { SafeStats s = new SafeStats(); return s.count() == 0 &amp;&amp; Double.isNaN(s.mean()) &amp;&amp; s.max() == Double.NEGATIVE_INFINITY; });
+        Check.eq(&quot;single thread&quot;, () -&gt; { SafeStats s = new SafeStats(); s.add(2); s.add(4); s.add(9); return s.snapshot(); }, new Snapshot(3, 5.0, 9.0));
+        Check.ok(&quot;8 threads × 100 000 adds lose nothing&quot;, () -&gt; {
+            SafeStats s = new SafeStats();
+            List&lt;Thread&gt; ts = new ArrayList&lt;&gt;();
+            for (int t = 0; t &lt; 8; t++) { final int id = t; ts.add(new Thread(() -&gt; { for (int i = 0; i &lt; 100_000; i++) s.add(id); })); }
+            ts.forEach(Thread::start);
+            for (Thread t : ts) { try { t.join(); } catch (InterruptedException e) { return false; } }
+            Snapshot snap = s.snapshot();
+            return snap.count() == 800_000 &amp;&amp; Math.abs(snap.mean() - 3.5) &lt; 1e-9 &amp;&amp; snap.max() == 7;
+        });
+        Check.done();
+    }
+}</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">record</span> <span class="nc">Snapshot</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">max</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SafeStats</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="n">lock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">sum</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Double</span><span class="p">.</span><span class="na">NEGATIVE_INFINITY</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kd">synchronized</span><span class="w"> </span><span class="p">(</span><span class="n">lock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">max</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="nf">count</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kd">synchronized</span><span class="w"> </span><span class="p">(</span><span class="n">lock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">mean</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kd">synchronized</span><span class="w"> </span><span class="p">(</span><span class="n">lock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Double</span><span class="p">.</span><span class="na">NaN</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">max</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kd">synchronized</span><span class="w"> </span><span class="p">(</span><span class="n">lock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">max</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">Snapshot</span><span class="w"> </span><span class="nf">snapshot</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kd">synchronized</span><span class="w"> </span><span class="p">(</span><span class="n">lock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Snapshot</span><span class="p">(</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Double</span><span class="p">.</span><span class="na">NaN</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>record Snapshot(long count, double mean, double max) {}
+
+final class SafeStats {
+    private final Object lock = new Object();
+    private long count;
+    private double sum;
+    private double max = Double.NEGATIVE_INFINITY;
+
+    void add(double x) {
+        synchronized (lock) {
+            count++;
+            sum += x;
+            if (x &gt; max) {
+                max = x;
+            }
+        }
+    }
+
+    long count() {
+        synchronized (lock) {
+            return count;
+        }
+    }
+
+    double mean() {
+        synchronized (lock) {
+            return count == 0 ? Double.NaN : sum / count;
+        }
+    }
+
+    double max() {
+        synchronized (lock) {
+            return max;
+        }
+    }
+
+    Snapshot snapshot() {
+        synchronized (lock) {
+            return new Snapshot(count, count == 0 ? Double.NaN : sum / count, max);
+        }
+    }
+}</textarea></div><p><strong>Line by line.</strong> The three fields together form one piece of state with an invariant (mean = sum / count), so every method touches them under the <strong>same</strong> lock, readers included: without the lock, a reader could see the new <code>count</code> with the old <code>sum</code>. <code>snapshot()</code> reads all three in one critical section, so the record is consistent; calling <code>count()</code>, <code>mean()</code> and <code>max()</code> one after another could interleave with <code>add</code>s from other threads. The lock is a private object, so no outside code can hold it and interfere.</p></div></details></div>
 <h2 id="23-4-the-java-memory-model"><a class="anchor" href="#23-4-the-java-memory-model">#</a>23.4 The Java Memory Model</h2>
 <p>The <strong>Java Memory Model</strong> (JMM, JSR 133, Java 5) specifies when a write by one thread is guaranteed to be visible to a read by another. The key concept is <strong>happens-before</strong>: if action X happens-before action Y, then X's effects are visible to Y. Within one thread, each action happens-before the next one in program order. Across threads, happens-before is established by:</p>
 <table>
@@ -483,7 +643,7 @@ class Main {
 <li><strong><code>LongAdder</code></strong> spreads updates over several cells to avoid contention, and sums them when read: much faster than <code>AtomicLong</code> for counters that many threads update and rarely read.</li>
 <li><code>AtomicReference</code> with immutable values (the <code>Range</code> record) gives lock-free updates of several fields at once.</li>
 </ul>
-<div class="exercise" data-eid="23-concurrency-threads-and-memory-model-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A lock-free stack</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>final class LockFreeStack&lt;E&gt;</code> (Treiber's stack) with <code>push(E e)</code>, <code>pop()</code> (returning <code>null</code> when empty) and <code>size()</code>, using an <code>AtomicReference&lt;Node&lt;E&gt;&gt;</code> for the top and a CAS loop in <code>push</code> and <code>pop</code>; nodes are immutable (<code>record Node&lt;E&gt;(E value, Node&lt;E&gt; next)</code>). Keep the size in an <code>AtomicInteger</code>. The tests push and pop from several threads at once and check nothing is lost or duplicated.</p></div><textarea class="ex-starter" hidden>final class LockFreeStack&lt;E&gt; {
+<div class="exercise" data-eid="23-concurrency-threads-and-memory-model-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A lock-free stack</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>final class LockFreeStack&lt;E&gt;</code> (Treiber's stack) with <code>push(E e)</code>, <code>pop()</code> (returning <code>null</code> when empty) and <code>size()</code>, using an <code>AtomicReference&lt;Node&lt;E&gt;&gt;</code> for the top and a CAS loop in <code>push</code> and <code>pop</code>; nodes are immutable (<code>record Node&lt;E&gt;(E value, Node&lt;E&gt; next)</code>). Keep the size in an <code>AtomicInteger</code>. The tests push and pop from several threads at once and check nothing is lost or duplicated.</p></div><textarea class="ex-starter" hidden>final class LockFreeStack&lt;E&gt; {
     void push(E e) {
     }
 
