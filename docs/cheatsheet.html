@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Java Mastery</title>
+<meta name="description" content="An interactive Java programming course from first program to the JVM, with tutorials, diagrams and step-by-step memory visualizations of the stack and heap, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Java in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Learn Java from the first class to the JVM: objects, types, collections, streams, concurrency and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b5482a'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>J</text></svg>">
+<script>try{var t=localStorage.getItem('jm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pygments.css">
+
+</head>
+<body data-page="cheatsheet" data-root="">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="index.html"><span class="logo">J</span> <span>Java Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="playground.html">Playground</a>
+    <a href="arena.html">Practice Arena</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="modules/01-how-java-works.html" data-mod="01-how-java-works"><span class="mnum">1</span><span class="mtitle">How Java Works</span><span class="mprog" data-mod="01-how-java-works"></span></a></li><li class=""><a href="modules/02-types-and-operators.html" data-mod="02-types-and-operators"><span class="mnum">2</span><span class="mtitle">Types, Values and Operators</span><span class="mprog" data-mod="02-types-and-operators"></span></a></li><li class=""><a href="modules/03-control-flow-and-methods.html" data-mod="03-control-flow-and-methods"><span class="mnum">3</span><span class="mtitle">Control Flow and Methods</span><span class="mprog" data-mod="03-control-flow-and-methods"></span></a></li><li class=""><a href="modules/04-arrays-and-strings.html" data-mod="04-arrays-and-strings"><span class="mnum">4</span><span class="mtitle">Arrays and Strings</span><span class="mprog" data-mod="04-arrays-and-strings"></span></a></li><li class=""><a href="modules/05-classes-and-objects.html" data-mod="05-classes-and-objects"><span class="mnum">5</span><span class="mtitle">Classes and Objects</span><span class="mprog" data-mod="05-classes-and-objects"></span></a></li><li class="side-part">Part II · Object-Oriented and Typed Design</li><li class=""><a href="modules/06-inheritance-and-polymorphism.html" data-mod="06-inheritance-and-polymorphism"><span class="mnum">6</span><span class="mtitle">Inheritance and Polymorphism</span><span class="mprog" data-mod="06-inheritance-and-polymorphism"></span></a></li><li class=""><a href="modules/07-interfaces-records-enums-sealed.html" data-mod="07-interfaces-records-enums-sealed"><span class="mnum">7</span><span class="mtitle">Interfaces, Records, Enums and Sealed Types</span><span class="mprog" data-mod="07-interfaces-records-enums-sealed"></span></a></li><li class=""><a href="modules/08-exceptions.html" data-mod="08-exceptions"><span class="mnum">8</span><span class="mtitle">Exceptions and Error Handling</span><span class="mprog" data-mod="08-exceptions"></span></a></li><li class=""><a href="modules/09-generics.html" data-mod="09-generics"><span class="mnum">9</span><span class="mtitle">Generics</span><span class="mprog" data-mod="09-generics"></span></a></li><li class="side-part">Part III · The Standard Library</li><li class=""><a href="modules/10-collections.html" data-mod="10-collections"><span class="mnum">10</span><span class="mtitle">The Collections Framework</span><span class="mprog" data-mod="10-collections"></span></a></li><li class=""><a href="modules/11-lambdas-and-functional-interfaces.html" data-mod="11-lambdas-and-functional-interfaces"><span class="mnum">11</span><span class="mtitle">Lambdas and Functional Interfaces</span><span class="mprog" data-mod="11-lambdas-and-functional-interfaces"></span></a></li><li class=""><a href="modules/12-streams.html" data-mod="12-streams"><span class="mnum">12</span><span class="mtitle">Streams</span><span class="mprog" data-mod="12-streams"></span></a></li><li class=""><a href="modules/13-text-regex-and-time.html" data-mod="13-text-regex-and-time"><span class="mnum">13</span><span class="mtitle">Text, Regular Expressions and Dates</span><span class="mprog" data-mod="13-text-regex-and-time"></span></a></li><li class=""><a href="modules/14-io-and-nio.html" data-mod="14-io-and-nio"><span class="mnum">14</span><span class="mtitle">Files and I/O</span><span class="mprog" data-mod="14-io-and-nio"></span></a></li><li class=""><a href="modules/15-packages-modules-and-builds.html" data-mod="15-packages-modules-and-builds"><span class="mnum">15</span><span class="mtitle">Packages, Modules and Builds</span><span class="mprog" data-mod="15-packages-modules-and-builds"></span></a></li><li class="side-part">Part IV · Building Real Programs</li><li class=""><a href="modules/16-testing.html" data-mod="16-testing"><span class="mnum">16</span><span class="mtitle">Testing</span><span class="mprog" data-mod="16-testing"></span></a></li><li class=""><a href="modules/17-data-structures.html" data-mod="17-data-structures"><span class="mnum">17</span><span class="mtitle">Data Structures from Scratch</span><span class="mprog" data-mod="17-data-structures"></span></a></li><li class=""><a href="modules/18-algorithms.html" data-mod="18-algorithms"><span class="mnum">18</span><span class="mtitle">Algorithms</span><span class="mprog" data-mod="18-algorithms"></span></a></li><li class=""><a href="modules/19-design-patterns.html" data-mod="19-design-patterns"><span class="mnum">19</span><span class="mtitle">Design Principles and Patterns</span><span class="mprog" data-mod="19-design-patterns"></span></a></li><li class="side-part">Part V · The JVM, Performance and Concurrency</li><li class=""><a href="modules/20-jvm-internals.html" data-mod="20-jvm-internals"><span class="mnum">20</span><span class="mtitle">Inside the JVM</span><span class="mprog" data-mod="20-jvm-internals"></span></a></li><li class=""><a href="modules/21-memory-and-gc.html" data-mod="21-memory-and-gc"><span class="mnum">21</span><span class="mtitle">Memory and Garbage Collection</span><span class="mprog" data-mod="21-memory-and-gc"></span></a></li><li class=""><a href="modules/22-performance.html" data-mod="22-performance"><span class="mnum">22</span><span class="mtitle">Performance and Benchmarking</span><span class="mprog" data-mod="22-performance"></span></a></li><li class=""><a href="modules/23-concurrency-threads-and-memory-model.html" data-mod="23-concurrency-threads-and-memory-model"><span class="mnum">23</span><span class="mtitle">Concurrency I: Threads, Locks and the Memory Model</span><span class="mprog" data-mod="23-concurrency-threads-and-memory-model"></span></a></li><li class=""><a href="modules/24-concurrency-executors-and-virtual-threads.html" data-mod="24-concurrency-executors-and-virtual-threads"><span class="mnum">24</span><span class="mtitle">Concurrency II: Executors, Futures and Virtual Threads</span><span class="mprog" data-mod="24-concurrency-executors-and-virtual-threads"></span></a></li><li class="side-part">Part VI · Professional Java</li><li class=""><a href="modules/25-reflection-and-annotations.html" data-mod="25-reflection-and-annotations"><span class="mnum">25</span><span class="mtitle">Reflection, Annotations and Method Handles</span><span class="mprog" data-mod="25-reflection-and-annotations"></span></a></li><li class=""><a href="modules/26-networking-and-http.html" data-mod="26-networking-and-http"><span class="mnum">26</span><span class="mtitle">Networking and HTTP</span><span class="mprog" data-mod="26-networking-and-http"></span></a></li><li class=""><a href="modules/27-capstone-interpreter.html" data-mod="27-capstone-interpreter"><span class="mnum">27</span><span class="mtitle">Capstone: Building an Interpreter</span><span class="mprog" data-mod="27-capstone-interpreter"></span></a></li><li class=""><a href="modules/28-native-code-ffm-and-jni.html" data-mod="28-native-code-ffm-and-jni"><span class="mnum">28</span><span class="mtitle">Native Code: the Foreign Function &amp; Memory API and JNI</span><span class="mprog" data-mod="28-native-code-ffm-and-jni"></span></a></li><li class=""><a href="modules/29-java-in-practice.html" data-mod="29-java-in-practice"><span class="mnum">29</span><span class="mtitle">Java in Practice: Data, Logging, Configuration and Operations</span><span class="mprog" data-mod="29-java-in-practice"></span></a></li></ol><div class="side-foot"><a href="index.html#plan">Study plan</a> · <a href="cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main"><article class="module"><h1>Cheat sheet</h1>
+<p>The essentials of the whole course on one page. Each section links back to its module.</p>
+<h2>Run, compile, inspect (<a href="modules/01-how-java-works.html">Module 1</a>, <a href="modules/15-packages-modules-and-builds.html">Module 15</a>, <a href="modules/20-jvm-internals.html">Module 20</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>run a single file directly (Java 11+)</td>
+<td><code>java Main.java</code></td>
+</tr>
+<tr>
+<td>compile, then run</td>
+<td><code>javac -Xlint:all -d out src/*.java</code> then <code>java -cp out Main</code></td>
+</tr>
+<tr>
+<td>run with assertions</td>
+<td><code>java -ea Main</code></td>
+</tr>
+<tr>
+<td>look at bytecode</td>
+<td><code>javap -c -p Main.class</code></td>
+</tr>
+<tr>
+<td>interactive shell</td>
+<td><code>jshell</code></td>
+</tr>
+<tr>
+<td>list a running JVM's threads / heap / flags</td>
+<td><code>jcmd &lt;pid&gt; Thread.print</code> · <code>jcmd &lt;pid&gt; GC.heap_info</code> · <code>jcmd &lt;pid&gt; VM.flags</code></td>
+</tr>
+<tr>
+<td>record a profile</td>
+<td><code>java -XX:StartFlightRecording=duration=60s,filename=app.jfr …</code></td>
+</tr>
+<tr>
+<td>custom runtime</td>
+<td><code>jlink --add-modules java.base,java.sql --strip-debug --output rt</code></td>
+</tr>
+<tr>
+<td>Maven / Gradle</td>
+<td><code>mvn -q test</code> · <code>mvn package</code> · <code>./gradlew test</code> · <code>./gradlew build</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Primitive types (<a href="modules/02-types-and-operators.html">Module 2</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Bits</th>
+<th>Range / notes</th>
+<th>Literal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td>8</td>
+<td>−128 … 127</td>
+<td><code>(byte) 7</code></td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>16</td>
+<td>−32 768 … 32 767</td>
+<td><code>(short) 7</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>16</td>
+<td>0 … 65 535 (a UTF-16 code unit)</td>
+<td><code>'a'</code>, <code>'\u00e9'</code></td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>32</td>
+<td>about ±2.1 × 10⁹; overflow wraps silently</td>
+<td><code>42</code>, <code>0x2A</code>, <code>0b101</code>, <code>1_000_000</code></td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>64</td>
+<td>about ±9.2 × 10¹⁸</td>
+<td><code>42L</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>32</td>
+<td>~7 significant digits</td>
+<td><code>1.5f</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>64</td>
+<td>~16 significant digits; <code>0.1 + 0.2 != 0.3</code></td>
+<td><code>1.5</code>, <code>1e-9</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>—</td>
+<td><code>true</code> / <code>false</code>, not a number</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Checked arithmetic: <code>Math.addExact</code>, <code>Math.multiplyExact</code>, <code>Math.toIntExact</code>. Money: <code>BigDecimal</code> from a <strong>string</strong>. Exact integers: <code>BigInteger</code>. Compare doubles with a tolerance; <code>Double.compare</code> for ordering; <code>NaN != NaN</code>.</p>
+<h2>Operators, tightest first (<a href="modules/02-types-and-operators.html">Module 2</a>)</h2>
+<p>postfix <code>x++</code> › unary <code>++x -x !x ~x (cast)</code> › <code>* / %</code> › <code>+ -</code> › <code>&lt;&lt; &gt;&gt; &gt;&gt;&gt;</code> › <code>&lt; &lt;= &gt; &gt;= instanceof</code> › <code>== !=</code> › <code>&amp;</code> › <code>^</code> › <code>|</code> › <code>&amp;&amp;</code> › <code>||</code> › <code>?:</code> › <code>-&gt; = += …</code></p>
+<p>Traps: integer division truncates (<code>7 / 2 == 3</code>, <code>-7 / 2 == -3</code>); <code>%</code> keeps the dividend's sign; <code>==</code> on objects compares <strong>references</strong> (use <code>equals</code>); <code>"a" + 1 + 2</code> is <code>"a12"</code>; compound assignment casts silently (<code>b += 300</code> on a byte).</p>
+<h2>Control flow (<a href="modules/03-control-flow-and-methods.html">Module 3</a>, <a href="modules/07-interfaces-records-enums-sealed.html">Module 7</a>)</h2>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">list</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">cond</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="nl">outer</span><span class="p">:</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="err">…</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="err">…</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">done</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="w"> </span><span class="n">outer</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">String</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                  </span><span class="c1">// switch expression: no fall-through, must be exhaustive</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"none"</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"few"</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"many"</span><span class="p">;</span><span class="w"> </span><span class="kd">yield</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="p">};</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">double</span><span class="w"> </span><span class="n">area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">shape</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// pattern matching over a sealed hierarchy (Java 21)</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">Circle</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">PI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">Rect</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="n">when</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">Rect</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">;</span>
+</span><span class="ln"><span class="p">};</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">obj</span><span class="w"> </span><span class="k">instanceof</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">s</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// type pattern binds s</span>
+</span></code></pre><textarea class="raw" hidden>for (int i = 0; i &lt; n; i++) { … }          for (var x : list) { … }          while (cond) { … }
+outer: for (…) { for (…) { if (done) break outer; } }
+
+String size = switch (n) {                  // switch expression: no fall-through, must be exhaustive
+    case 0 -&gt; &quot;none&quot;;
+    case 1, 2 -&gt; &quot;few&quot;;
+    default -&gt; { var s = &quot;many&quot;; yield s; }
+};
+
+double area = switch (shape) {              // pattern matching over a sealed hierarchy (Java 21)
+    case Circle(double r) -&gt; Math.PI * r * r;
+    case Rect(double w, double h) when w == h -&gt; w * w;
+    case Rect(double w, double h) -&gt; w * h;
+};
+
+if (obj instanceof String s &amp;&amp; !s.isEmpty()) { … }     // type pattern binds s</textarea></div>
+<h2>Classes, records, enums, sealed types (<a href="modules/05-classes-and-objects.html">Module 5</a>–<a href="modules/07-interfaces-records-enums-sealed.html">7</a>)</h2>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w">                                     </span><span class="c1">// a classic class: state + behaviour</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="n">Point</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">equals</span><span class="p">(</span><span class="n">Object</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="k">instanceof</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">x</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">y</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">hashCode</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Objects</span><span class="p">.</span><span class="na">hash</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// equals and hashCode go together</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">record</span> <span class="nc">Range</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">lo</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                          </span><span class="c1">// immutable data carrier: constructor, accessors, equals,</span>
+</span><span class="ln"><span class="w">    </span><span class="n">Range</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">hi</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// hashCode, toString for free; compact constructor validates</span>
+</span><span class="ln"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">length</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">enum</span><span class="w"> </span><span class="n">Planet</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MERCURY</span><span class="p">(</span><span class="mf">3.303e23</span><span class="p">),</span><span class="w"> </span><span class="n">EARTH</span><span class="p">(</span><span class="mf">5.976e24</span><span class="p">);</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">mass</span><span class="p">;</span><span class="w"> </span><span class="n">Planet</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">sealed</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">Shape</span><span class="w"> </span><span class="kd">permits</span><span class="w"> </span><span class="n">Circle</span><span class="p">,</span><span class="w"> </span><span class="n">Rect</span><span class="w"> </span><span class="p">{}</span><span class="w">          </span><span class="c1">// closed set of subtypes → exhaustive switches</span>
+</span><span class="ln"><span class="kd">record</span> <span class="nc">Circle</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{}</span>
+</span><span class="ln"><span class="kd">record</span> <span class="nc">Rect</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{}</span>
+</span></code></pre><textarea class="raw" hidden>final class Point {                                     // a classic class: state + behaviour
+    private final double x, y;
+    Point(double x, double y) { this.x = x; this.y = y; }
+    @Override public boolean equals(Object o) { return o instanceof Point p &amp;&amp; x == p.x &amp;&amp; y == p.y; }
+    @Override public int hashCode() { return Objects.hash(x, y); }   // equals and hashCode go together
+}
+
+record Range(int lo, int hi) {                          // immutable data carrier: constructor, accessors, equals,
+    Range { if (lo &gt; hi) throw new IllegalArgumentException(); }   // hashCode, toString for free; compact constructor validates
+    int length() { return hi - lo; }
+}
+
+enum Planet { MERCURY(3.303e23), EARTH(5.976e24); final double mass; Planet(double m) { mass = m; } }
+
+sealed interface Shape permits Circle, Rect {}          // closed set of subtypes → exhaustive switches
+record Circle(double r) implements Shape {}
+record Rect(double w, double h) implements Shape {}</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Access</th>
+<th>class</th>
+<th>package</th>
+<th>subclass</th>
+<th>world</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>private</code></td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>(none)</td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>Prefer composition to inheritance, interfaces to abstract classes, immutable objects, and <code>final</code> fields. Override with <code>@Override</code>. Static methods aren't polymorphic; fields aren't either.</p>
+<h2>Exceptions (<a href="modules/08-exceptions.html">Module 8</a>)</h2>
+<ul>
+<li><strong>Checked</strong> (<code>IOException</code>, <code>SQLException</code>): must be caught or declared. <strong>Unchecked</strong> (<code>RuntimeException</code> subclasses): programming errors and invalid arguments. <strong>Errors</strong> (<code>OutOfMemoryError</code>, <code>StackOverflowError</code>): don't catch.</li>
+<li><code>try (var in = Files.newBufferedReader(p)) { … }</code> closes resources in reverse order, even on exceptions; suppressed exceptions are kept.</li>
+<li>Wrap with a cause: <code>throw new StorageException("saving " + id, e)</code>. Never swallow (<code>catch (Exception e) {}</code>).</li>
+<li>Validate early: <code>Objects.requireNonNull(x, "x")</code>, <code>if (n &lt; 0) throw new IllegalArgumentException("n &lt; 0: " + n)</code>.</li>
+</ul>
+<h2>Generics (<a href="modules/09-generics.html">Module 9</a>)</h2>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">static</span><span class="w"> </span><span class="o">&lt;</span><span class="n">T</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Comparable</span><span class="o">&lt;?</span><span class="w"> </span><span class="kd">super</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">Collection</span><span class="o">&lt;?</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">items</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>static &lt;T extends Comparable&lt;? super T&gt;&gt; T max(Collection&lt;? extends T&gt; items) { … }</textarea></div>
+<p><strong>PECS</strong>: <em>producer</em> <code>extends</code>, <em>consumer</em> <code>super</code> (<code>Collections.copy(List&lt;? super T&gt; dst, List&lt;? extends T&gt; src)</code>). Type arguments are <strong>erased</strong> at run time: no <code>new T()</code>, no <code>instanceof List&lt;String&gt;</code>, no generic arrays; pass a <code>Class&lt;T&gt;</code> or a <code>Supplier&lt;T&gt;</code> instead.</p>
+<h2>Collections (<a href="modules/10-collections.html">Module 10</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>list, index access</td>
+<td><code>ArrayList</code></td>
+<td>get O(1), add at end amortised O(1), insert in middle O(n)</td>
+</tr>
+<tr>
+<td>queue / stack / deque</td>
+<td><code>ArrayDeque</code></td>
+<td>O(1) at both ends (not <code>Stack</code>, not <code>LinkedList</code>)</td>
+</tr>
+<tr>
+<td>priority queue</td>
+<td><code>PriorityQueue</code></td>
+<td>offer/poll O(log n), peek O(1)</td>
+</tr>
+<tr>
+<td>set / map, no order</td>
+<td><code>HashSet</code> / <code>HashMap</code></td>
+<td>O(1) expected; needs good <code>equals</code>/<code>hashCode</code></td>
+</tr>
+<tr>
+<td>insertion order</td>
+<td><code>LinkedHashSet</code> / <code>LinkedHashMap</code></td>
+<td>O(1); LRU cache with <code>accessOrder</code> + <code>removeEldestEntry</code></td>
+</tr>
+<tr>
+<td>sorted, ranges</td>
+<td><code>TreeSet</code> / <code>TreeMap</code></td>
+<td>O(log n); <code>floor</code>, <code>ceiling</code>, <code>headMap</code>, <code>subSet</code></td>
+</tr>
+<tr>
+<td>concurrent map</td>
+<td><code>ConcurrentHashMap</code></td>
+<td>lock-striped; <code>merge</code>, <code>compute</code> are atomic per key</td>
+</tr>
+<tr>
+<td>immutable</td>
+<td><code>List.of</code>, <code>Set.of</code>, <code>Map.of</code>, <code>List.copyOf</code></td>
+<td>no nulls; throws on modification</td>
+</tr>
+</tbody>
+</table>
+<p>Useful map idioms: <code>counts.merge(word, 1, Integer::sum)</code>, <code>groups.computeIfAbsent(k, x -&gt; new ArrayList&lt;&gt;()).add(v)</code>, <code>map.getOrDefault(k, 0)</code>. Don't modify a collection while iterating it (use <code>removeIf</code> or an <code>Iterator</code>).</p>
+<h2>Lambdas and functional interfaces (<a href="modules/11-lambdas-and-functional-interfaces.html">Module 11</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Method</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Supplier&lt;T&gt;</code></td>
+<td><code>T get()</code></td>
+<td><code>ArrayList::new</code></td>
+</tr>
+<tr>
+<td><code>Consumer&lt;T&gt;</code></td>
+<td><code>void accept(T)</code></td>
+<td><code>System.out::println</code></td>
+</tr>
+<tr>
+<td><code>Function&lt;T,R&gt;</code></td>
+<td><code>R apply(T)</code></td>
+<td><code>String::length</code></td>
+</tr>
+<tr>
+<td><code>BiFunction&lt;T,U,R&gt;</code></td>
+<td><code>R apply(T,U)</code></td>
+<td><code>Math::max</code></td>
+</tr>
+<tr>
+<td><code>Predicate&lt;T&gt;</code></td>
+<td><code>boolean test(T)</code></td>
+<td><code>String::isBlank</code></td>
+</tr>
+<tr>
+<td><code>UnaryOperator&lt;T&gt;</code> / <code>BinaryOperator&lt;T&gt;</code></td>
+<td></td>
+<td><code>String::trim</code> / <code>Integer::sum</code></td>
+</tr>
+<tr>
+<td>primitive versions</td>
+<td><code>IntFunction</code>, <code>ToIntFunction</code>, <code>IntBinaryOperator</code>, …</td>
+<td>avoid boxing</td>
+</tr>
+</tbody>
+</table>
+<p>Comparators: <code>Comparator.comparing(Person::last).thenComparing(Person::first).reversed()</code>; <code>Comparator.nullsLast(...)</code>. Lambdas capture only <strong>effectively final</strong> variables.</p>
+<h2>Streams (<a href="modules/12-streams.html">Module 12</a>)</h2>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Long</span><span class="o">&gt;</span><span class="w"> </span><span class="n">byDept</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">people</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
+</span><span class="ln"><span class="w">        </span><span class="p">.</span><span class="na">filter</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">age</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="p">)</span>
+</span><span class="ln"><span class="w">        </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">groupingBy</span><span class="p">(</span><span class="n">Person</span><span class="p">::</span><span class="n">dept</span><span class="p">,</span><span class="w"> </span><span class="n">TreeMap</span><span class="p">::</span><span class="k">new</span><span class="p">,</span><span class="w"> </span><span class="n">Collectors</span><span class="p">.</span><span class="na">counting</span><span class="p">()));</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">orders</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">mapToInt</span><span class="p">(</span><span class="n">Order</span><span class="p">::</span><span class="n">qty</span><span class="p">).</span><span class="na">sum</span><span class="p">();</span>
+</span><span class="ln"><span class="n">String</span><span class="w"> </span><span class="n">csv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">sorted</span><span class="p">().</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">joining</span><span class="p">(</span><span class="s">", "</span><span class="p">,</span><span class="w"> </span><span class="s">"["</span><span class="p">,</span><span class="w"> </span><span class="s">"]"</span><span class="p">));</span>
+</span><span class="ln"><span class="n">Optional</span><span class="o">&lt;</span><span class="n">Person</span><span class="o">&gt;</span><span class="w"> </span><span class="n">oldest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">people</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">max</span><span class="p">(</span><span class="n">Comparator</span><span class="p">.</span><span class="na">comparingInt</span><span class="p">(</span><span class="n">Person</span><span class="p">::</span><span class="n">age</span><span class="p">));</span>
+</span><span class="ln"><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">words</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lines</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">flatMap</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">stream</span><span class="p">(</span><span class="n">l</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">"\\s+"</span><span class="p">))).</span><span class="na">distinct</span><span class="p">().</span><span class="na">toList</span><span class="p">();</span>
+</span></code></pre><textarea class="raw" hidden>Map&lt;String, Long&gt; byDept = people.stream()
+        .filter(p -&gt; p.age() &gt;= 18)
+        .collect(Collectors.groupingBy(Person::dept, TreeMap::new, Collectors.counting()));
+
+int total = orders.stream().mapToInt(Order::qty).sum();
+String csv = names.stream().sorted().collect(Collectors.joining(&quot;, &quot;, &quot;[&quot;, &quot;]&quot;));
+Optional&lt;Person&gt; oldest = people.stream().max(Comparator.comparingInt(Person::age));
+List&lt;String&gt; words = lines.stream().flatMap(l -&gt; Arrays.stream(l.split(&quot;\\s+&quot;))).distinct().toList();</textarea></div>
+<p>Streams are lazy and single-use; intermediate ops build a pipeline, a terminal op runs it. No side effects in lambdas. <code>parallel()</code> only for large, CPU-bound, splittable work. <code>Optional</code> is for return values: use <code>map</code>, <code>orElse</code>, <code>orElseThrow</code>, never <code>get()</code> without checking.</p>
+<h2>Text, regex, time (<a href="modules/13-text-regex-and-time.html">Module 13</a>)</h2>
+<ul>
+<li><code>StringBuilder</code> in loops; <code>String.join</code>, <code>"%d items".formatted(n)</code>, text blocks <code>"""…"""</code>, <code>strip()</code>, <code>lines()</code>, <code>repeat()</code>.</li>
+<li><code>Pattern p = Pattern.compile("(?&lt;key&gt;\\w+)=(?&lt;val&gt;\\d+)")</code> once (static final); <code>Matcher m = p.matcher(s); while (m.find()) m.group("key")</code>. Beware nested quantifiers (ReDoS).</li>
+<li><code>java.time</code>: <code>Instant</code> (a moment, UTC), <code>LocalDate</code>/<code>LocalDateTime</code> (no zone), <code>ZonedDateTime</code> (with zone), <code>Duration</code> (seconds/nanos) vs <code>Period</code> (days/months). Format with <code>DateTimeFormatter.ISO_LOCAL_DATE</code>. Never <code>Date</code>/<code>Calendar</code> in new code.</li>
+</ul>
+<h2>Files and I/O (<a href="modules/14-io-and-nio.html">Module 14</a>)</h2>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">readAllLines</span><span class="p">(</span><span class="n">path</span><span class="p">);</span><span class="w">                          </span><span class="c1">// small files</span>
+</span><span class="ln"><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Stream</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">lines</span><span class="p">(</span><span class="n">path</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span><span class="w">                        </span><span class="c1">// large files, lazily</span>
+</span><span class="ln"><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">BufferedWriter</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">newBufferedWriter</span><span class="p">(</span><span class="n">path</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="err">…</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// always buffered, always UTF-8 by default (18+)</span>
+</span><span class="ln"><span class="n">Files</span><span class="p">.</span><span class="na">writeString</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">);</span><span class="w">   </span><span class="n">Files</span><span class="p">.</span><span class="na">createDirectories</span><span class="p">(</span><span class="n">dir</span><span class="p">);</span><span class="w">   </span><span class="n">Files</span><span class="p">.</span><span class="na">move</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">ATOMIC_MOVE</span><span class="p">);</span>
+</span><span class="ln"><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Stream</span><span class="o">&lt;</span><span class="n">Path</span><span class="o">&gt;</span><span class="w"> </span><span class="n">walk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">walk</span><span class="p">(</span><span class="n">root</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">walk</span><span class="p">.</span><span class="na">filter</span><span class="p">(</span><span class="n">Files</span><span class="p">::</span><span class="n">isRegularFile</span><span class="p">)</span><span class="err">…</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>List&lt;String&gt; lines = Files.readAllLines(path);                          // small files
+try (Stream&lt;String&gt; s = Files.lines(path)) { … }                        // large files, lazily
+try (BufferedWriter w = Files.newBufferedWriter(path)) { w.write(…); }  // always buffered, always UTF-8 by default (18+)
+Files.writeString(path, text);   Files.createDirectories(dir);   Files.move(tmp, target, ATOMIC_MOVE);
+try (Stream&lt;Path&gt; walk = Files.walk(root)) { walk.filter(Files::isRegularFile)… }</textarea></div>
+<p>Write to a temporary file and move it into place for crash-safe saves. Binary: <code>DataOutputStream</code> (big-endian), <code>ByteBuffer.order(...)</code>.</p>
+<h2>Testing (<a href="modules/16-testing.html">Module 16</a>)</h2>
+<p>JUnit 5: <code>@Test</code>, <code>@ParameterizedTest @CsvSource</code>, <code>assertEquals(expected, actual)</code>, <code>assertThrows(X.class, () -&gt; …)</code>, <code>assertAll(...)</code>. Test behaviour, not implementation; one reason to fail per test; arrange–act–assert; fakes over mocks where possible; property-based tests (jqwik) for invariants; measure coverage with JaCoCo but don't worship it.</p>
+<h2>Algorithms at a glance (<a href="modules/17-data-structures.html">Module 17</a>, <a href="modules/18-algorithms.html">Module 18</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Tool</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sort</td>
+<td><code>Arrays.sort</code> (dual-pivot quicksort for primitives; stable TimSort for objects), <code>list.sort(cmp)</code></td>
+<td>O(n log n)</td>
+</tr>
+<tr>
+<td>search sorted array</td>
+<td><code>Arrays.binarySearch</code> / <code>Collections.binarySearch</code></td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>shortest path, unweighted</td>
+<td>BFS with <code>ArrayDeque</code></td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td>shortest path, weighted ≥ 0</td>
+<td>Dijkstra with <code>PriorityQueue</code></td>
+<td>O((V + E) log V)</td>
+</tr>
+<tr>
+<td>top k of n</td>
+<td><code>PriorityQueue</code> of size k</td>
+<td>O(n log k)</td>
+</tr>
+<tr>
+<td>connectivity</td>
+<td>union–find with path compression</td>
+<td>~O(1) per operation</td>
+</tr>
+<tr>
+<td>overlapping subproblems</td>
+<td>dynamic programming (table or memoised recursion)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Design principles (<a href="modules/19-design-patterns.html">Module 19</a>)</h2>
+<p>SOLID; program to interfaces; inject dependencies through constructors; immutable values; small classes with one reason to change. Modern Java replaces many patterns: <strong>strategy</strong> → a lambda; <strong>visitor</strong> → sealed types + <code>switch</code>; <strong>builder</strong> → a record with a static factory or a builder for many optional fields; <strong>singleton</strong> → an enum or a single injected instance; <strong>observer</strong> → listeners as <code>Consumer</code>s.</p>
+<h2>The JVM, memory and GC (<a href="modules/20-jvm-internals.html">Module 20</a>–<a href="modules/22-performance.html">22</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Holds</th>
+<th>Flag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>heap</td>
+<td>objects, arrays</td>
+<td><code>-Xms</code> <code>-Xmx</code>, <code>-XX:MaxRAMPercentage=75</code> in containers</td>
+</tr>
+<tr>
+<td>thread stacks</td>
+<td>frames, locals</td>
+<td><code>-Xss</code></td>
+</tr>
+<tr>
+<td>metaspace</td>
+<td>class metadata</td>
+<td><code>-XX:MaxMetaspaceSize</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Collector</th>
+<th>Flag</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 (default)</td>
+<td><code>-XX:+UseG1GC</code></td>
+<td>balanced throughput and pause times</td>
+</tr>
+<tr>
+<td>ZGC</td>
+<td><code>-XX:+UseZGC</code></td>
+<td>sub-millisecond pauses, large heaps</td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td><code>-XX:+UseParallelGC</code></td>
+<td>batch throughput</td>
+</tr>
+<tr>
+<td>Serial</td>
+<td><code>-XX:+UseSerialGC</code></td>
+<td>tiny heaps, single core</td>
+</tr>
+</tbody>
+</table>
+<p>Classes load lazily; methods are interpreted, then JIT-compiled (C1, then C2) when hot, with inlining and escape analysis. Benchmark with <strong>JMH</strong>, never with a <code>nanoTime</code> loop around cold code. Profile before optimising (JFR, async-profiler). Allocation is cheap; retaining memory is not.</p>
+<h2>Concurrency (<a href="modules/23-concurrency-threads-and-memory-model.html">Module 23</a>, <a href="modules/24-concurrency-executors-and-virtual-threads.html">Module 24</a>)</h2>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">ex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Executors</span><span class="p">.</span><span class="na">newVirtualThreadPerTaskExecutor</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">          </span><span class="c1">// one cheap thread per blocking task</span>
+</span><span class="ln"><span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Future</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">fs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">urls</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">map</span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="na">submit</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">fetch</span><span class="p">(</span><span class="n">u</span><span class="p">))).</span><span class="na">toList</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">fs</span><span class="p">)</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="na">get</span><span class="p">());</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln"><span class="n">CompletableFuture</span><span class="p">.</span><span class="na">supplyAsync</span><span class="p">(</span><span class="k">this</span><span class="p">::</span><span class="n">load</span><span class="p">,</span><span class="w"> </span><span class="n">pool</span><span class="p">).</span><span class="na">thenApply</span><span class="p">(</span><span class="k">this</span><span class="p">::</span><span class="n">parse</span><span class="p">).</span><span class="na">orTimeout</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">SECONDS</span><span class="p">).</span><span class="na">exceptionally</span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">fallback</span><span class="p">);</span>
+</span></code></pre><textarea class="raw" hidden>try (var ex = Executors.newVirtualThreadPerTaskExecutor()) {          // one cheap thread per blocking task
+    List&lt;Future&lt;String&gt;&gt; fs = urls.stream().map(u -&gt; ex.submit(() -&gt; fetch(u))).toList();
+    for (var f : fs) results.add(f.get());
+}
+CompletableFuture.supplyAsync(this::load, pool).thenApply(this::parse).orTimeout(2, SECONDS).exceptionally(e -&gt; fallback);</textarea></div>
+<ul>
+<li><strong>Happens-before</strong>: unlock → later lock, <code>volatile</code> write → read, <code>Thread.start</code> → thread's actions, thread's actions → <code>join</code>. Without one, another thread may never see your write.</li>
+<li>Shared mutable state needs <code>synchronized</code>, a <code>Lock</code>, atomics (<code>AtomicLong</code>, <code>LongAdder</code>) or a concurrent collection. Better: don't share; confine or make immutable.</li>
+<li>Avoid deadlock by acquiring locks in one global order; never call unknown code while holding a lock.</li>
+<li><code>ExecutorService</code>: fixed pool for CPU work (≈ number of cores), virtual threads for blocking I/O. Always shut down (try-with-resources). Handle <code>InterruptedException</code> by restoring the flag.</li>
+</ul>
+<h2>Reflection, networking, native (<a href="modules/25-reflection-and-annotations.html">Module 25</a>, <a href="modules/26-networking-and-http.html">Module 26</a>, <a href="modules/28-native-code-ffm-and-jni.html">Module 28</a>)</h2>
+<ul>
+<li>Reflection: <code>cls.getDeclaredFields()</code>, <code>m.invoke(obj, args)</code> (unwrap <code>InvocationTargetException</code>), annotations with <code>@Retention(RUNTIME)</code>; cache lookups; prefer <code>MethodHandle</code>s on hot paths.</li>
+<li>HTTP client: one shared <code>HttpClient</code>; set connect and request timeouts; check <code>statusCode()</code>; retry only idempotent requests, with exponential backoff and jitter.</li>
+<li>Sockets: close everything; set <code>setSoTimeout</code>; bound every input; one virtual thread per connection.</li>
+<li>FFM (Java 22+): <code>Arena.ofConfined()</code> → <code>arena.allocate(layout)</code>; <code>Linker.nativeLinker().downcallHandle(symbol, FunctionDescriptor.of(ret, args…))</code>; run with <code>--enable-native-access=ALL-UNNAMED</code>.</li>
+</ul>
+<h2>Production checklist (<a href="modules/29-java-in-practice.html">Module 29</a>)</h2>
+<ul>
+<li>SQL only through <code>PreparedStatement</code> parameters; transactions for multi-step changes; a connection pool; migrations with Flyway/Liquibase.</li>
+<li>Structured logs (JSON) with levels used consistently and a trace ID per request; log exceptions once; never log secrets.</li>
+<li>Configuration layered (defaults → file → environment → arguments), read once, typed, validated, failing fast.</li>
+<li>Metrics: counters, gauges and <strong>percentile</strong> latencies; liveness and readiness checks; tracing with OpenTelemetry.</li>
+<li>Graceful shutdown on SIGTERM; set container memory with <code>MaxRAMPercentage</code>; consider jlink, AOT cache or native image for start-up.</li>
+</ul></article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/memviz.js" defer></script>
+<script src="assets/widgets.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
