@@ -1,4 +1,4 @@
-/* Java Mastery – interactive widgets: hashmap, intbits, floatbits, endian, ptrarith, structpad, ascii, bitops, sortviz, bsearch, bigo, editdist, cachesim, amdahl. */
+/* Java Mastery – interactive widgets: hashmap, gcgen, intbits, floatbits, endian, ptrarith, structpad, ascii, bitops, sortviz, bsearch, bigo, editdist, cachesim, amdahl. */
 (function () {
   "use strict";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -522,6 +522,67 @@
     $(".hm-many").onclick = () => { ["apple", "banana", "cherry", "date", "elder", "fig", "grape", "kiwi", "lemon", "mango"].forEach((f, i) => put(f, String(i + 1))); };
     $(".hm-clr").onclick = () => { reset(); calc(kin.value); draw(); };
     reset(); calc(kin.value); draw();
+  };
+
+  /* -------------------------------------------- generational garbage collection */
+  W.gcgen = (el, a) => {
+    const EDEN = 24, SURV = 8, OLD = 32, TENURE = +(a.tenure || 3);
+    let eden = [], s0 = [], s1 = [], old = [], nextId = 1, log = [], stats = { minor: 0, major: 0, copied: 0, promoted: 0, freed: 0 };
+    let roots = new Set();            // ids referenced from the "stack"
+    const objs = new Map();          // id -> {id, age, live, longLived, refs:[]}
+    el.innerHTML = `<div class="w-head"><span class="w-tag">Widget</span><b>A generational heap: allocate, minor GC, promotion, full GC</b></div>
+      <div class="w-row"><button class="cbtn gc-alloc">allocate 6 objects</button><button class="cbtn gc-drop">drop references to temporaries</button>
+        <button class="cbtn gc-minor">minor GC</button><button class="cbtn gc-major">full GC</button><button class="cbtn gc-auto">run 10 cycles</button><button class="cbtn gc-reset">reset</button></div>
+      <div class="gc-heap" style="display:grid;grid-template-columns:3fr 1fr 1fr 4fr;gap:8px;margin:8px 0"></div>
+      <div class="gc-stat small"></div><ol class="gc-log small" style="margin:6px 0 0;padding-left:20px"></ol>
+      <p class="muted small">Most objects die young (the <i>weak generational hypothesis</i>), so new objects go in a small young generation (Eden) that is collected often by <b>copying</b> only the survivors to a survivor space; after surviving ${TENURE} minor collections an object is <b>promoted</b> to the old generation, which is collected rarely with mark-sweep-compact. Green: reachable from a root; grey: garbage; outlined: long-lived (a cache entry, say). Real collectors (G1, ZGC) divide the heap into regions but keep the same idea.</p>`;
+    const $ = (c) => el.querySelector(c);
+    const reachable = () => { const seen = new Set(), st = [...roots]; while (st.length) { const id = st.pop(); if (seen.has(id) || !objs.has(id)) continue; seen.add(id); objs.get(id).refs.forEach((r) => st.push(r)); } return seen; };
+    function box(title, arr, cap, live) {
+      const cells = arr.map((id) => { const o = objs.get(id); const l = live.has(id);
+        return `<span title="#${id} age ${o.age}" style="display:inline-block;width:22px;height:22px;margin:1px;border-radius:4px;font:10px var(--mono);line-height:22px;text-align:center;color:#fff;background:${l ? "#2e9d62" : "#9aa0a6"};${o.longLived ? "outline:2px solid #f2b632;" : ""}">${o.age}</span>`; }).join("");
+      const free = Math.max(0, cap - arr.length);
+      return `<div style="border:1px solid var(--line);border-radius:8px;padding:6px"><div class="small"><b>${title}</b> ${arr.length}/${cap}</div><div>${cells}${'<span style="display:inline-block;width:22px;height:22px;margin:1px;border-radius:4px;border:1px dashed var(--line)"></span>'.repeat(free)}</div></div>`;
+    }
+    function draw() {
+      const live = reachable();
+      $(".gc-heap").innerHTML = box("Eden", eden, EDEN, live) + box("Survivor S0", s0, SURV, live) + box("Survivor S1", s1, SURV, live) + box("Old generation", old, OLD, live);
+      $(".gc-stat").innerHTML = `minor GCs <b>${stats.minor}</b> · full GCs <b>${stats.major}</b> · objects copied ${stats.copied} · promoted ${stats.promoted} · reclaimed ${stats.freed} · numbers show each object's age`;
+      $(".gc-log").innerHTML = log.slice(-5).map((l) => `<li>${l}</li>`).join("");
+    }
+    function alloc() {
+      for (let k = 0; k < 6; k++) {
+        if (eden.length >= EDEN) { log.push("Eden is full: allocation triggers a minor GC"); minor(); }
+        const id = nextId++, longLived = Math.random() < 0.18;
+        objs.set(id, { id, age: 0, longLived, refs: [] });
+        eden.push(id); roots.add(id);
+        if (longLived && old.length) { const host = old[Math.floor(Math.random() * old.length)]; objs.get(host).refs.push(id); }
+      }
+      log.push("allocated 6 objects in Eden (bump-pointer allocation: very cheap)"); draw();
+    }
+    function dropTemps() { let n = 0; for (const id of [...roots]) { if (!objs.get(id).longLived) { roots.delete(id); n++; } } log.push(`methods returned: ${n} temporaries are no longer referenced`); draw(); }
+    function minor() {
+      const live = reachable(); let copied = 0, promoted = 0, freed = 0; const to = [];
+      for (const id of [...eden, ...s0]) {
+        if (!live.has(id)) { objs.delete(id); freed++; continue; }
+        const o = objs.get(id); o.age++;
+        if (o.age >= TENURE || to.length >= SURV) { if (old.length >= OLD) major(true); old.push(id); promoted++; } else { to.push(id); copied++; }
+      }
+      eden = []; s0 = to; s1 = [];
+      stats.minor++; stats.copied += copied; stats.promoted += promoted; stats.freed += freed;
+      log.push(`minor GC: traced from roots, copied ${copied} survivors, promoted ${promoted} to old, reclaimed ${freed} at no cost (Eden is simply emptied)`); draw();
+    }
+    function major(inner) {
+      const live = reachable(); const before = old.length + eden.length + s0.length;
+      for (const arr of [old]) { for (const id of arr) if (!live.has(id)) objs.delete(id); }
+      old = old.filter((id) => objs.has(id));
+      const freed = before - (old.length + eden.length + s0.length); stats.major++; stats.freed += freed;
+      log.push(`<b>full GC</b>: marked the whole heap, swept ${freed} dead old objects and compacted the survivors (a longer pause)`); if (!inner) draw();
+    }
+    $(".gc-alloc").onclick = alloc; $(".gc-drop").onclick = dropTemps; $(".gc-minor").onclick = minor; $(".gc-major").onclick = () => major(false);
+    $(".gc-auto").onclick = () => { for (let i = 0; i < 10; i++) { alloc(); alloc(); dropTemps(); if (Math.random() < 0.15) { const ids = old.filter(() => Math.random() < 0.3); ids.forEach((id) => { objs.get(id).longLived = false; roots.delete(id); }); for (const o of objs.values()) o.refs = o.refs.filter((r) => !ids.includes(r)); } } };
+    $(".gc-reset").onclick = () => { eden = []; s0 = []; s1 = []; old = []; objs.clear(); roots = new Set(); log = []; stats = { minor: 0, major: 0, copied: 0, promoted: 0, freed: 0 }; draw(); };
+    draw();
   };
 
   function init() {
