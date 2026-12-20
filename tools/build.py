@@ -10,6 +10,7 @@ Code fences
     ```java error    runnable; fails on purpose: a compile error or an uncaught exception
     ```java warn     runnable; compiles WITH a javac warning on purpose (the warning is the lesson)
     ```java exit     runnable; exits with a non-zero status on purpose
+    ```java jdk25    runnable in the browser (JDK 25); skipped by the local JDK 21 checker
     ```java norun    display only (fragments, multi-file programs, code needing other libraries)
     Top-level types must not be declared public (all classes share one file); the runner also strips it.
     ```stdin         (directly after a runnable block) default standard input for that block
@@ -460,12 +461,12 @@ class Renderer:
         hl = highlight(code, lexer, HtmlFormatter(nowrap=True))
         lines = hl.rstrip("\n").split("\n")
         body = "".join(f'<span class="ln">{l}\n</span>' for l in lines)
-        runnable = lang == "java" and mode in ("", "error", "warn", "exit")
+        runnable = lang == "java" and mode in ("", "error", "warn", "exit", "jdk25")
         cls = "code" + (" runnable" if runnable else "")
         label = {"java": "Java", "c": "C", "text": "Output", "bash": "Shell", "make": "Makefile", "asm": "Assembly", "xml": "XML", "jbc": "Bytecode (javap -c)",
                  "stdin": "Input"}.get(lang, lang)
         label += {"norun": " · display only", "error": " · fails on purpose",
-                  "warn": " · triggers a compiler warning on purpose", "exit": " · exits with an error status on purpose"}.get(mode, "")
+                  "warn": " · triggers a compiler warning on purpose", "exit": " · exits with an error status on purpose", "jdk25": " · needs Java 22+"}.get(mode, "")
         stdin_html = f'<textarea class="stdin-default" hidden>{esc(stdin)}</textarea>' if stdin is not None else ""
         return (f'<div class="{cls}" data-lang="{lang}" data-mode="{mode}">'
                 f'<div class="code-head"><span class="code-label">{label}</span><span class="code-actions"></span></div>'
