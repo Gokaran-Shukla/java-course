@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Java Works · Java Mastery</title>
+<meta name="description" content="An interactive Java programming course from first program to the JVM, with tutorials, diagrams and step-by-step memory visualizations of the stack and heap, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Java in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Learn Java from the first class to the JVM: objects, types, collections, streams, concurrency and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b5482a'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>J</text></svg>">
+<script>try{var t=localStorage.getItem('jm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">J</span> <span>Java Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class="active"><a href="../modules/01-how-java-works.html" data-mod="01-how-java-works"><span class="mnum">1</span><span class="mtitle">How Java Works</span><span class="mprog" data-mod="01-how-java-works"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="01-how-java-works">
+  <div class="module-hero">
+    <div class="kicker">Module 01 <span class="pill focus">★★★ Core</span><span class="pill">⏱ 7 h</span><span class="pill">7 quizzes</span><span class="pill">5 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>How Java Works</h1>
+    <p class="lede">Your first Java programs and what happens when you run them. Classes and the main method; compiling to bytecode with javac and running it on the Java Virtual Machine; class files, the class loader, the bytecode verifier, the interpreter and the JIT compiler; reading compiler errors and stack traces; variables, printing and formatting; reading input and command-line arguments; jshell, JDK versions and the Java ecosystem. Project: a text-statistics tool that reads any text and reports counts and a letter-frequency histogram.</p>
+    <div class="mod-score" data-mod="01-how-java-works"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#1-1-your-first-program">1.1 Your first program</a></li><li><a href="#1-2-from-source-code-to-a-running-program">1.2 From source code to a running program</a></li><li><a href="#1-3-reading-compiler-errors-and-stack-traces">1.3 Reading compiler errors and stack traces</a></li><li><a href="#1-4-variables-values-and-printing">1.4 Variables, values and printing</a></li><li><a href="#1-5-input-standard-input-and-command-line-arguments">1.5 Input: standard input and command-line arguments</a></li><li><a href="#1-6-jshell-jdk-versions-and-the-ecosystem">1.6 jshell, JDK versions and the ecosystem</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-text-statistics-tool">Module project: a text-statistics tool</a></li></ol></details>
+  <p>Java was designed in the early 1990s at Sun Microsystems around one promise: <strong>write once, run anywhere</strong>. A Java compiler doesn't produce machine code for your processor. It produces <strong>bytecode</strong>, instructions for an imaginary machine, the <strong>Java Virtual Machine</strong> (JVM). Every platform has its own JVM, and the JVM turns bytecode into fast native code while the program runs. Three decades later, Java runs banking systems, Android apps, big-data platforms such as Hadoop, Spark and Kafka, scientific codes, and much of the web's back end. This module shows you what a Java program is and what actually happens between typing it and seeing its output.</p>
+<h2 id="1-1-your-first-program"><a class="anchor" href="#1-1-your-first-program">#</a>1.1 Your first program</h2>
+<div class="code runnable" data-lang="java" data-mode=""><div class="code-head"><span class="code-label">Java</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Hello, world!"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"2 + 3 = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">));</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello, world!&quot;);
+        System.out.println(&quot;2 + 3 = &quot; + (2 + 3));
+    }
+}</textarea></div>
+<p>Press <strong>▶ Run</strong>. Line by line:</p>
+<ul>
+<li><code>class Main { … }</code> declares a <strong>class</strong>. All Java code lives inside classes (or other types such as interfaces and records, Module 7).</li>
+<li><code>public static void main(String[] args)</code> is the <strong>entry point</strong>. The JVM looks for exactly this signature:</li>
+<li><code>public</code>: callable from outside the class;</li>
+<li><code>static</code>: belongs to the class itself, so it can be called without creating an object;</li>
+<li><code>void</code>: returns nothing;</li>
+<li><code>String[] args</code>: the command-line arguments.</li>
+<li><code>System.out.println(...)</code> prints a line. <code>System</code> is a class in the standard library, <code>out</code> is a static field holding a <code>PrintStream</code> connected to standard output, and <code>println</code> is a method of that stream.</li>
+<li><code>"2 + 3 = " + (2 + 3)</code> joins a string and a number. The parentheses matter: without them, <code>"2 + 3 = " + 2 + 3</code> would join left to right and print <code>2 + 3 = 23</code>.</li>
+</ul>
+<p>Statements end with <code>;</code>, blocks are enclosed in <code>{ }</code>, and Java is <strong>case-sensitive</strong> (<code>System</code> and <code>system</code> are different names).</p>
+<aside class="callout note"><div class="callout-title">Running Java on your own computer</div><p>Save the program as <code>Main.java</code> and run <code>java Main.java</code>. Since Java 11, the <code>java</code> launcher compiles and runs a single source file in one step. For larger programs you compile first, <code>javac Main.java</code>, which writes <code>Main.class</code>, and then run <code>java Main</code>.</p></aside>
+<aside class="callout note"><div class="callout-title">Java 25: compact source files</div><p>Since Java 25, a single-file program may skip the class declaration and use an instance <code>main</code> method, and the new <code>IO</code> class offers simple console methods:</p>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="n">IO</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Hello, world!"</span><span class="p">);</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>void main() {
+    IO.println(&quot;Hello, world!&quot;);
+}</textarea></div>
+<p>This course writes full classes, because every real program has them and every Java version supports them.</p></aside>
+<div class="quiz" data-qid="01-how-java-works-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does this print? <code>System.out.println("Total: " + 4 + 5);</code></p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q1"><span class="opt-text"><code>Total: 9</code></span></label><label class="opt" data-correct="1"><input type="radio" name="01-how-java-works-q1"><span class="opt-text"><code>Total: 45</code></span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q1"><span class="opt-text">It doesn't compile</span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q1"><span class="opt-text"><code>Total: 4 + 5</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>+</code> is evaluated left to right. <code>"Total: " + 4</code> is the string <code>"Total: 4"</code>, and adding <code>5</code> appends <code>"5"</code>. Write <code>"Total: " + (4 + 5)</code> to add first.</p></div></div>
+<div class="quiz" data-qid="01-how-java-works-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>public static void main(String[] args)</code> are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="01-how-java-works-q2"><span class="opt-text"><code>static</code> means it can run without any object of the class being created</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-how-java-works-q2"><span class="opt-text"><code>args</code> holds the command-line arguments as strings</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-how-java-works-q2"><span class="opt-text">It must return an <code>int</code> exit status, as in C</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-how-java-works-q2"><span class="opt-text">The JVM starts the program by calling it</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-how-java-works-q2"><span class="opt-text">Its name can be anything as long as it is <code>public static</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>To end with a non-zero exit status, a Java program calls <code>System.exit(status)</code>. The method must be called <code>main</code>.</p></div></div>
+<div class="exercise" data-eid="01-how-java-works-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A personal greeting</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write a static method <code>greet(String name)</code> in a class <code>Greeter</code> that returns the string <code>"Hello, NAME!"</code>, with the name inserted. If the name is empty, return <code>"Hello, world!"</code>.</p></div><textarea class="ex-starter" hidden>class Greeter {
+    static String greet(String name) {
+        return &quot;&quot;;
+    }
+}</textarea><textarea class="ex-tests" hidden>class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;greet(\&quot;Ada\&quot;)&quot;, () -&gt; Greeter.greet(&quot;Ada&quot;), &quot;Hello, Ada!&quot;);
+        Check.eq(&quot;greet(\&quot;Gokaran\&quot;)&quot;, () -&gt; Greeter.greet(&quot;Gokaran&quot;), &quot;Hello, Gokaran!&quot;);
+        Check.eq(&quot;greet(\&quot;\&quot;)&quot;, () -&gt; Greeter.greet(&quot;&quot;), &quot;Hello, world!&quot;);
+        Check.done();
+    }
+}</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled and run with javac/java (JDK 25) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 checks your code must pass</summary><div class="answer-body"><ul><li><code>greet(\&quot;Ada\&quot;)</code></li><li><code>greet(\&quot;Gokaran\&quot;)</code></li><li><code>greet(\&quot;\&quot;)</code></li></ul><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"greet(\"Ada\")"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Greeter</span><span class="p">.</span><span class="na">greet</span><span class="p">(</span><span class="s">"Ada"</span><span class="p">),</span><span class="w"> </span><span class="s">"Hello, Ada!"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"greet(\"Gokaran\")"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Greeter</span><span class="p">.</span><span class="na">greet</span><span class="p">(</span><span class="s">"Gokaran"</span><span class="p">),</span><span class="w"> </span><span class="s">"Hello, Gokaran!"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"greet(\"\")"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Greeter</span><span class="p">.</span><span class="na">greet</span><span class="p">(</span><span class="s">""</span><span class="p">),</span><span class="w"> </span><span class="s">"Hello, world!"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">done</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;greet(\&quot;Ada\&quot;)&quot;, () -&gt; Greeter.greet(&quot;Ada&quot;), &quot;Hello, Ada!&quot;);
+        Check.eq(&quot;greet(\&quot;Gokaran\&quot;)&quot;, () -&gt; Greeter.greet(&quot;Gokaran&quot;), &quot;Hello, Gokaran!&quot;);
+        Check.eq(&quot;greet(\&quot;\&quot;)&quot;, () -&gt; Greeter.greet(&quot;&quot;), &quot;Hello, world!&quot;);
+        Check.done();
+    }
+}</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Greeter</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"Hello, world!"</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Hello, "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"!"</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Greeter {
+    static String greet(String name) {
+        if (name.isEmpty()) {
+            return &quot;Hello, world!&quot;;
+        }
+        return &quot;Hello, &quot; + name + &quot;!&quot;;
+    }
+}</textarea></div><p><strong>Line by line.</strong> <code>static</code> lets the tests call <code>Greeter.greet(...)</code> without creating a <code>Greeter</code> object. <code>name.isEmpty()</code> is a method of <code>String</code> that is true for <code>""</code>. The second <code>return</code> builds the result with <code>+</code>, which joins strings. A <code>return</code> ends the method immediately, so the empty case never reaches the second line.</p></div></details></div>
+<h2 id="1-2-from-source-code-to-a-running-program"><a class="anchor" href="#1-2-from-source-code-to-a-running-program">#</a>1.2 From source code to a running program</h2>
+<p>Running a Java program involves two separate tools and a runtime:</p>
+<figure class="diagram dg-flow"><div class="svgbox"><svg class="dg" viewBox="0 0 1157 114" width="1157" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs><rect class="ffile" x="10" y="10" width="100" height="38" rx="6"/><text class="ffile-t" x="60" y="34" text-anchor="middle">Main.java</text><line class="farrow" x1="113" y1="29" x2="137" y2="29" marker-end="url(#ah)"/><rect class="fproc" x="141.8" y="10" width="70" height="38" rx="20"/><text class="fproc-t" x="177" y="34" text-anchor="middle">javac</text><line class="farrow" x1="215" y1="29" x2="239" y2="29" marker-end="url(#ah)"/><rect class="ffile" x="243.8" y="10" width="198" height="38" rx="6"/><text class="ffile-t" x="343" y="34" text-anchor="middle">Main.class (bytecode)</text><line class="farrow" x1="445" y1="29" x2="469" y2="29" marker-end="url(#ah)"/><rect class="fproc" x="474.0" y="10" width="124" height="38" rx="20"/><text class="fproc-t" x="536" y="34" text-anchor="middle">class loader</text><line class="farrow" x1="601" y1="29" x2="625" y2="29" marker-end="url(#ah)"/><rect class="fproc" x="630.4" y="10" width="165" height="38" rx="20"/><text class="fproc-t" x="713" y="34" text-anchor="middle">bytecode verifier</text><line class="farrow" x1="799" y1="29" x2="823" y2="29" marker-end="url(#ah)"/><rect class="fproc" x="827.8" y="10" width="116" height="38" rx="20"/><text class="fproc-t" x="886" y="34" text-anchor="middle">interpreter</text><line class="farrow" x1="947" y1="29" x2="971" y2="29" marker-end="url(#ah)"/><rect class="ffile" x="976.0" y="10" width="149" height="38" rx="6"/><text class="ffile-t" x="1050" y="34" text-anchor="middle">running program</text><rect class="ffile" x="10" y="66" width="116" height="38" rx="6"/><text class="ffile-t" x="68" y="90" text-anchor="middle">hot methods</text><line class="farrow" x1="129" y1="85" x2="153" y2="85" marker-end="url(#ah)"/><rect class="fproc" x="158.2" y="66" width="239" height="38" rx="20"/><text class="fproc-t" x="278" y="90" text-anchor="middle">JIT compiler (C1, then C2)</text><line class="farrow" x1="400" y1="85" x2="424" y2="85" marker-end="url(#ah)"/><rect class="ffile" x="429.4" y="66" width="182" height="38" rx="6"/><text class="ffile-t" x="520" y="90" text-anchor="middle">native machine code</text></svg></div><figcaption>What happens when you run a Java program</figcaption></figure>
+<ol>
+<li><strong><code>javac</code>, the compiler,</strong> checks your program against the rules of the language (syntax, types, definite assignment, accessibility) and translates each class into a <strong>class file</strong> containing <strong>bytecode</strong>: compact instructions for a stack machine, such as <code>iload</code> (push an int variable), <code>iadd</code> (add the top two values) and <code>invokevirtual</code> (call a method).</li>
+<li><strong>The class loader</strong> finds class files when they are first needed (your own classes and the standard library's, which live in the JDK's module image), and loads them into the JVM.</li>
+<li><strong>The verifier</strong> checks that the bytecode is well-formed and type-safe: it can't forge pointers, overflow the operand stack, or jump into the middle of an instruction. That is a big part of why Java programs can't crash the JVM the way a C program can crash a process.</li>
+<li><strong>The interpreter</strong> starts executing bytecode immediately.</li>
+<li><strong>The JIT (just-in-time) compiler</strong> watches which methods run often ("hot" code) and compiles them to optimised <strong>native machine code</strong>, first quickly (the C1 compiler) and then aggressively (the C2 compiler), using information gathered while the program runs. A long-running Java program therefore gets <em>faster</em> as it warms up.</li>
+</ol>
+<p>You can look at bytecode with <code>javap -c</code>. For this method</p>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>static int add(int a, int b) {
+    return a + b;
+}</textarea></div>
+<p><code>javap -c Main.class</code> prints</p>
+<div class="code" data-lang="jbc" data-mode=""><div class="code-head"><span class="code-label">Bytecode (javap -c)</span><span class="code-actions"></span></div><pre><code><span class="ln">static int add(int, int);
+</span><span class="ln">  Code:
+</span><span class="ln">     0: iload_0
+</span><span class="ln">     1: iload_1
+</span><span class="ln">     2: iadd
+</span><span class="ln">     3: ireturn
+</span></code></pre><textarea class="raw" hidden>static int add(int, int);
+  Code:
+     0: iload_0
+     1: iload_1
+     2: iadd
+     3: ireturn</textarea></div>
+<p>Load parameter 0, load parameter 1, add, return the int on top of the stack. Module 20 reads bytecode in depth.</p>
+<p><strong>The JVM also manages memory.</strong> You create objects with <code>new</code>, and the <strong>garbage collector</strong> reclaims them when nothing refers to them any more (Module 21). There is no <code>free</code>, no dangling pointer and no buffer overflow: an array index out of range throws an exception instead of corrupting memory.</p>
+<div class="quiz" data-qid="01-how-java-works-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>javac</code> produce?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q3"><span class="opt-text">Native machine code for your processor</span></label><label class="opt" data-correct="1"><input type="radio" name="01-how-java-works-q3"><span class="opt-text">Class files containing bytecode for the Java Virtual Machine</span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q3"><span class="opt-text">A Windows <code>.exe</code> file</span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q3"><span class="opt-text">Assembly language</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Bytecode is the same on every platform; the JVM on each platform runs it. Native code is produced later, at run time, by the JIT compiler (or ahead of time by special tools such as GraalVM Native Image).</p></div></div>
+<div class="quiz" data-qid="01-how-java-works-q4" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="01-how-java-works-q4"><span class="opt-text">The JIT compiler compiles frequently executed methods to native code while the program runs</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-how-java-works-q4"><span class="opt-text">The bytecode verifier rejects class files that would break type safety</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-how-java-works-q4"><span class="opt-text">A Java program must be recompiled for every operating system</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-how-java-works-q4"><span class="opt-text">The garbage collector frees objects that are no longer reachable</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-how-java-works-q4"><span class="opt-text">Bytecode is interpreted forever; Java never runs native code</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>"Compile once, run anywhere" works because class files are portable and each platform's JVM does the native work.</p></div></div>
+<h2 id="1-3-reading-compiler-errors-and-stack-traces"><a class="anchor" href="#1-3-reading-compiler-errors-and-stack-traces">#</a>1.3 Reading compiler errors and stack traces</h2>
+<p>Two kinds of errors will follow you everywhere: <strong>compile-time errors</strong>, reported by <code>javac</code> before the program runs, and <strong>exceptions</strong>, thrown while it runs. Learn to read both now.</p>
+<div class="code runnable" data-lang="java" data-mode="error"><div class="code-head"><span class="code-label">Java · fails on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">count</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    public static void main(String[] args) {
+        int count = 10
+        System.out.println(count);
+    }
+}</textarea></div>
+<p>Press ▶ Run. The compiler reports the <strong>file and line</strong>, a message (<code>';' expected</code>), and a caret <code>^</code> under the place where it noticed the problem. Fix the first error first: one mistake often causes several follow-on errors.</p>
+<p>Type errors are caught too:</p>
+<div class="code runnable" data-lang="java" data-mode="error"><div class="code-head"><span class="code-label">Java · fails on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"forty"</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">age</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    public static void main(String[] args) {
+        int age = &quot;forty&quot;;
+        System.out.println(age);
+    }
+}</textarea></div>
+<p><code>incompatible types: String cannot be converted to int</code>. Java is <strong>statically typed</strong>: every variable has a type known at compile time, and the compiler checks every assignment.</p>
+<p>At run time, problems become <strong>exceptions</strong>. An uncaught exception prints a <strong>stack trace</strong> and ends the program with a non-zero exit status:</p>
+<div class="code runnable" data-lang="java" data-mode="error"><div class="code-head"><span class="code-label">Java · fails on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">values</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">values</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">values</span><span class="p">.</span><span class="na">length</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">average</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">}));</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">average</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="p">{}));</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    static int average(int[] values) {
+        int sum = 0;
+        for (int v : values) {
+            sum += v;
+        }
+        return sum / values.length;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(average(new int[] {2, 4, 6}));
+        System.out.println(average(new int[] {}));
+    }
+}</textarea></div>
+<p>Read a stack trace <strong>from the top</strong>: the first line names the exception (<code>java.lang.ArithmeticException: / by zero</code>), and each <code>at</code> line is one method call, innermost first, with the file and line number. Here <code>average</code> failed, called from <code>main</code>. The first line in <em>your</em> code is usually where to look.</p>
+<div class="quiz" data-qid="01-how-java-works-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>In a stack trace, which <code>at</code> line shows where the exception was thrown?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="01-how-java-works-q5"><span class="opt-text">The first one, just below the exception's name</span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q5"><span class="opt-text">The last one</span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q5"><span class="opt-text">The one mentioning <code>main</code></span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q5"><span class="opt-text">The trace doesn't show it</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The trace lists the call stack from the innermost frame (where the exception happened) out to <code>main</code> (or to the thread's start).</p></div></div>
+<div class="exercise" data-eid="01-how-java-works-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Safe average</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>average(int[] values)</code> in class <code>Stats</code> that returns the average as a <code>double</code>, or <code>0.0</code> for an empty array, avoiding both the division-by-zero exception and integer division.</p></div><textarea class="ex-starter" hidden>class Stats {
+    static double average(int[] values) {
+        int sum = 0;
+        for (int v : values) {
+            sum += v;
+        }
+        return sum / values.length;
+    }
+}</textarea><textarea class="ex-tests" hidden>class Main {
+    public static void main(String[] args) {
+        Check.close(&quot;average({1, 2})&quot;, () -&gt; Stats.average(new int[] {1, 2}), 1.5, 1e-12);
+        Check.close(&quot;average({2, 4, 6})&quot;, () -&gt; Stats.average(new int[] {2, 4, 6}), 4.0, 1e-12);
+        Check.close(&quot;average({})&quot;, () -&gt; Stats.average(new int[] {}), 0.0, 1e-12);
+        Check.close(&quot;average of two huge values&quot;, () -&gt; Stats.average(new int[] {Integer.MAX_VALUE, Integer.MAX_VALUE}), 2147483647.0, 1e-6);
+        Check.done();
+    }
+}</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled and run with javac/java (JDK 25) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li><code>average({1, 2})</code></li><li><code>average({2, 4, 6})</code></li><li><code>average({})</code></li><li><code>average of two huge values</code></li></ul><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">close</span><span class="p">(</span><span class="s">"average({1, 2})"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Stats</span><span class="p">.</span><span class="na">average</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">}),</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-12</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">close</span><span class="p">(</span><span class="s">"average({2, 4, 6})"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Stats</span><span class="p">.</span><span class="na">average</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">}),</span><span class="w"> </span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-12</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">close</span><span class="p">(</span><span class="s">"average({})"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Stats</span><span class="p">.</span><span class="na">average</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="p">{}),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-12</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">close</span><span class="p">(</span><span class="s">"average of two huge values"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Stats</span><span class="p">.</span><span class="na">average</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span><span class="n">Integer</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="p">}),</span><span class="w"> </span><span class="mf">2147483647.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">done</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    public static void main(String[] args) {
+        Check.close(&quot;average({1, 2})&quot;, () -&gt; Stats.average(new int[] {1, 2}), 1.5, 1e-12);
+        Check.close(&quot;average({2, 4, 6})&quot;, () -&gt; Stats.average(new int[] {2, 4, 6}), 4.0, 1e-12);
+        Check.close(&quot;average({})&quot;, () -&gt; Stats.average(new int[] {}), 0.0, 1e-12);
+        Check.close(&quot;average of two huge values&quot;, () -&gt; Stats.average(new int[] {Integer.MAX_VALUE, Integer.MAX_VALUE}), 2147483647.0, 1e-6);
+        Check.done();
+    }
+}</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Stats</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">values</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">values</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">values</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">values</span><span class="p">.</span><span class="na">length</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Stats {
+    static double average(int[] values) {
+        if (values.length == 0) {
+            return 0.0;
+        }
+        long sum = 0;
+        for (int v : values) {
+            sum += v;
+        }
+        return (double) sum / values.length;
+    }
+}</textarea></div><p><strong>Line by line.</strong> The empty-array check comes first, so the division never sees zero. The starter's <code>sum / values.length</code> is <strong>integer division</strong> (<code>3 / 2</code> is <code>1</code>), so the solution casts: <code>(double) sum</code> converts the sum before dividing, which makes the division floating-point. The sum is a <code>long</code> because adding two large <code>int</code>s overflows (Module 2): the last test sums two copies of <code>Integer.MAX_VALUE</code>.</p></div></details></div>
+<h2 id="1-4-variables-values-and-printing"><a class="anchor" href="#1-4-variables-values-and-printing">#</a>1.4 Variables, values and printing</h2>
+<div class="code runnable" data-lang="java" data-mode=""><div class="code-head"><span class="code-label">Java</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2026</span><span class="p">;</span><span class="w">                 </span><span class="c1">// a whole number</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.141592653589793</span><span class="p">;</span><span class="w">   </span><span class="c1">// a floating-point number</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'A'</span><span class="p">;</span><span class="w">                </span><span class="c1">// a single UTF-16 character</span>
+</span><span class="ln"><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ada Lovelace"</span><span class="p">;</span><span class="w">    </span><span class="c1">// a reference to a String object</span>
+</span><span class="ln"><span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span><span class="w">                  </span><span class="c1">// var: the compiler infers int</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" was born in "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">year</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">211</span><span class="p">));</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"pi to 4 places: %.4f, ready=%b, grade=%c, count=%d%n"</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span><span class="p">,</span><span class="w"> </span><span class="n">ready</span><span class="p">,</span><span class="w"> </span><span class="n">grade</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">String</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"[%8s] [%-8s] [%08.3f]"</span><span class="p">,</span><span class="w"> </span><span class="s">"right"</span><span class="p">,</span><span class="w"> </span><span class="s">"left"</span><span class="p">,</span><span class="w"> </span><span class="n">pi</span><span class="p">));</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">poem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"""</span>
+</span><span class="ln"><span class="s">            Roses are red,</span>
+</span><span class="ln"><span class="s">              indentation is kept,</span>
+</span><span class="ln"><span class="s">            relative to the closing quotes.</span>
+</span><span class="ln"><span class="s">            """</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="n">poem</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    public static void main(String[] args) {
+        int year = 2026;                 // a whole number
+        double pi = 3.141592653589793;   // a floating-point number
+        boolean ready = true;
+        char grade = &#x27;A&#x27;;                // a single UTF-16 character
+        String name = &quot;Ada Lovelace&quot;;    // a reference to a String object
+        var count = 42;                  // var: the compiler infers int
+
+        System.out.println(name + &quot; was born in &quot; + (year - 211));
+        System.out.printf(&quot;pi to 4 places: %.4f, ready=%b, grade=%c, count=%d%n&quot;, pi, ready, grade, count);
+        System.out.println(String.format(&quot;[%8s] [%-8s] [%08.3f]&quot;, &quot;right&quot;, &quot;left&quot;, pi));
+
+        String poem = &quot;&quot;&quot;
+            Roses are red,
+              indentation is kept,
+            relative to the closing quotes.
+            &quot;&quot;&quot;;
+        System.out.print(poem);
+    }
+}</textarea></div>
+<ul>
+<li>A <strong>variable</strong> has a type, a name and a value. <code>int</code>, <code>double</code>, <code>boolean</code> and <code>char</code> are <strong>primitive types</strong> (Module 2): the variable holds the value itself. <code>String</code> is a <strong>reference type</strong>: the variable holds a reference to an object on the heap (Module 5).</li>
+<li><code>var</code> (Java 10) asks the compiler to infer the type from the initialiser. The variable is still statically typed: <code>count</code> is an <code>int</code> forever.</li>
+<li><code>printf</code> and <code>String.format</code> use format specifiers: <code>%d</code> integer, <code>%f</code> floating-point (<code>%.4f</code>: 4 decimals), <code>%s</code> string, <code>%b</code> boolean, <code>%c</code> char, <code>%n</code> the platform's newline, widths such as <code>%8s</code> (right-aligned) and <code>%-8s</code> (left-aligned), and <code>%08.3f</code> (zero-padded).</li>
+<li>A <strong>text block</strong> (<code>"""</code>, Java 15) is a multi-line string. Indentation common to all lines (measured from the closing <code>"""</code>) is removed.</li>
+<li><code>//</code> starts a comment to the end of the line; <code>/* … */</code> spans lines; <code>/** … */</code> is a Javadoc comment that documentation tools read.</li>
+</ul>
+<div class="quiz" data-qid="01-how-java-works-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>var x = 10;</code>, what is the type of <code>x</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q6"><span class="opt-text">It has no type until it is used</span></label><label class="opt" data-correct="1"><input type="radio" name="01-how-java-works-q6"><span class="opt-text"><code>int</code>, inferred from the initialiser, and fixed from then on</span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q6"><span class="opt-text"><code>Object</code></span></label><label class="opt" data-correct="0"><input type="radio" name="01-how-java-works-q6"><span class="opt-text"><code>var</code> is a type that can hold anything</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>var</code> is local type inference, not dynamic typing. <code>x = "ten";</code> would still be a compile error.</p></div></div>
+<div class="exercise" data-eid="01-how-java-works-ex3"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Seconds to a clock</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>format(int seconds)</code> in class <code>Clock</code> that returns a string <code>H:MM:SS</code>, with hours unpadded and minutes and seconds two digits, for example <code>3725</code> → <code>"1:02:05"</code> and <code>59</code> → <code>"0:00:59"</code>. Use <code>/</code>, <code>%</code> and <code>String.format</code>.</p></div><textarea class="ex-starter" hidden>class Clock {
+    static String format(int seconds) {
+        return &quot;&quot;;
+    }
+}</textarea><textarea class="ex-tests" hidden>class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;format(3725)&quot;, () -&gt; Clock.format(3725), &quot;1:02:05&quot;);
+        Check.eq(&quot;format(59)&quot;, () -&gt; Clock.format(59), &quot;0:00:59&quot;);
+        Check.eq(&quot;format(0)&quot;, () -&gt; Clock.format(0), &quot;0:00:00&quot;);
+        Check.eq(&quot;format(86399)&quot;, () -&gt; Clock.format(86399), &quot;23:59:59&quot;);
+        Check.eq(&quot;format(360000)&quot;, () -&gt; Clock.format(360000), &quot;100:00:00&quot;);
+        Check.done();
+    }
+}</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled and run with javac/java (JDK 25) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>format(3725)</code></li><li><code>format(59)</code></li><li><code>format(0)</code></li><li><code>format(86399)</code></li><li><code>format(360000)</code></li></ul><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"format(3725)"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Clock</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="mi">3725</span><span class="p">),</span><span class="w"> </span><span class="s">"1:02:05"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"format(59)"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Clock</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="mi">59</span><span class="p">),</span><span class="w"> </span><span class="s">"0:00:59"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"format(0)"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Clock</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="s">"0:00:00"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"format(86399)"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Clock</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="mi">86399</span><span class="p">),</span><span class="w"> </span><span class="s">"23:59:59"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"format(360000)"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Clock</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="mi">360000</span><span class="p">),</span><span class="w"> </span><span class="s">"100:00:00"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">done</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;format(3725)&quot;, () -&gt; Clock.format(3725), &quot;1:02:05&quot;);
+        Check.eq(&quot;format(59)&quot;, () -&gt; Clock.format(59), &quot;0:00:59&quot;);
+        Check.eq(&quot;format(0)&quot;, () -&gt; Clock.format(0), &quot;0:00:00&quot;);
+        Check.eq(&quot;format(86399)&quot;, () -&gt; Clock.format(86399), &quot;23:59:59&quot;);
+        Check.eq(&quot;format(360000)&quot;, () -&gt; Clock.format(360000), &quot;100:00:00&quot;);
+        Check.done();
+    }
+}</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Clock</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">format</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">seconds</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">hours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seconds</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3600</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">seconds</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">secs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seconds</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="s">"%d:%02d:%02d"</span><span class="p">,</span><span class="w"> </span><span class="n">hours</span><span class="p">,</span><span class="w"> </span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="n">secs</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Clock {
+    static String format(int seconds) {
+        int hours = seconds / 3600;
+        int minutes = (seconds % 3600) / 60;
+        int secs = seconds % 60;
+        return String.format(&quot;%d:%02d:%02d&quot;, hours, minutes, secs);
+    }
+}</textarea></div><p><strong>Line by line.</strong> Integer division <code>/</code> discards the remainder, so <code>seconds / 3600</code> is the number of whole hours. <code>seconds % 3600</code> is what's left after removing them, and dividing that by 60 gives whole minutes. <code>seconds % 60</code> is the leftover seconds. <code>%02d</code> prints an integer at least two characters wide, padded with zeros.</p></div></details></div>
+<h2 id="1-5-input-standard-input-and-command-line-arguments"><a class="anchor" href="#1-5-input-standard-input-and-command-line-arguments">#</a>1.5 Input: standard input and command-line arguments</h2>
+<p>Programs read data from <strong>standard input</strong> (the keyboard, a file redirected with <code>&lt;</code>, or the "Program input" box under each runnable example) and from <strong>command-line arguments</strong>.</p>
+<div class="code runnable" data-lang="java" data-mode=""><div class="code-head"><span class="code-label">Java</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">MIN_VALUE</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">max</span><span class="p">(</span><span class="n">max</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="n">in</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span><span class="w">                        </span><span class="c1">// finish the line after the last number</span>
+</span><span class="ln"><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%s: %d numbers, total %d, max %d%n"</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"command-line arguments: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        long total = 0;
+        int max = Integer.MIN_VALUE;
+        for (int i = 0; i &lt; n; i++) {
+            int x = in.nextInt();
+            total += x;
+            max = Math.max(max, x);
+        }
+        in.nextLine();                        // finish the line after the last number
+        String label = in.nextLine();
+        System.out.printf(&quot;%s: %d numbers, total %d, max %d%n&quot;, label, n, total, max);
+        System.out.println(&quot;command-line arguments: &quot; + args.length);
+    }
+}</textarea><textarea class="stdin-default" hidden>5
+12 7 30 -4 18
+weekly sales
+</textarea></div>
+<ul>
+<li><code>import java.util.Scanner;</code> lets you write <code>Scanner</code> instead of the full name <code>java.util.Scanner</code>. Classes in <code>java.lang</code> (<code>String</code>, <code>System</code>, <code>Math</code>, <code>Integer</code>) are imported automatically.</li>
+<li><code>new Scanner(System.in)</code> creates a scanner reading standard input. <code>nextInt()</code> reads the next whitespace-separated integer; <code>nextLine()</code> reads the rest of the current line.</li>
+<li>The extra <code>in.nextLine()</code> consumes the line break after the numbers. Forgetting it is the most common <code>Scanner</code> bug: the next <code>nextLine()</code> returns an empty string.</li>
+<li>For large inputs, <code>BufferedReader</code> is much faster than <code>Scanner</code> (Module 14).</li>
+</ul>
+<div class="exercise" data-eid="01-how-java-works-ex4"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Sum the arguments</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>sum(String[] args)</code> in class <code>Args</code> that returns the sum of all arguments that are valid integers, as a <code>long</code>, skipping any that aren't (such as <code>"abc"</code>). Use <code>Long.parseLong</code>, which throws <code>NumberFormatException</code> for invalid text, and catch it.</p></div><textarea class="ex-starter" hidden>class Args {
+    static long sum(String[] args) {
+        long total = 0;
+        return total;
+    }
+}</textarea><textarea class="ex-tests" hidden>class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;sum({\&quot;1\&quot;, \&quot;2\&quot;, \&quot;3\&quot;})&quot;, () -&gt; Args.sum(new String[] {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;}), 6L);
+        Check.eq(&quot;sum({\&quot;10\&quot;, \&quot;abc\&quot;, \&quot;-4\&quot;})&quot;, () -&gt; Args.sum(new String[] {&quot;10&quot;, &quot;abc&quot;, &quot;-4&quot;}), 6L);
+        Check.eq(&quot;sum({})&quot;, () -&gt; Args.sum(new String[] {}), 0L);
+        Check.eq(&quot;sum({\&quot; 7 \&quot;, \&quot;9999999999\&quot;})&quot;, () -&gt; Args.sum(new String[] {&quot; 7 &quot;, &quot;9999999999&quot;}), 10000000006L);
+        Check.done();
+    }
+}</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled and run with javac/java (JDK 25) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li><code>sum({\&quot;1\&quot;, \&quot;2\&quot;, \&quot;3\&quot;})</code></li><li><code>sum({\&quot;10\&quot;, \&quot;abc\&quot;, \&quot;-4\&quot;})</code></li><li><code>sum({})</code></li><li><code>sum({\&quot; 7 \&quot;, \&quot;9999999999\&quot;})</code></li></ul><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"sum({\"1\", \"2\", \"3\"})"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Args</span><span class="p">.</span><span class="na">sum</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span><span class="s">"1"</span><span class="p">,</span><span class="w"> </span><span class="s">"2"</span><span class="p">,</span><span class="w"> </span><span class="s">"3"</span><span class="p">}),</span><span class="w"> </span><span class="mi">6L</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"sum({\"10\", \"abc\", \"-4\"})"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Args</span><span class="p">.</span><span class="na">sum</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span><span class="s">"10"</span><span class="p">,</span><span class="w"> </span><span class="s">"abc"</span><span class="p">,</span><span class="w"> </span><span class="s">"-4"</span><span class="p">}),</span><span class="w"> </span><span class="mi">6L</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"sum({})"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Args</span><span class="p">.</span><span class="na">sum</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="p">{}),</span><span class="w"> </span><span class="mi">0</span><span class="n">L</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"sum({\" 7 \", \"9999999999\"})"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Args</span><span class="p">.</span><span class="na">sum</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span><span class="s">" 7 "</span><span class="p">,</span><span class="w"> </span><span class="s">"9999999999"</span><span class="p">}),</span><span class="w"> </span><span class="mi">10000000006L</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">done</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;sum({\&quot;1\&quot;, \&quot;2\&quot;, \&quot;3\&quot;})&quot;, () -&gt; Args.sum(new String[] {&quot;1&quot;, &quot;2&quot;, &quot;3&quot;}), 6L);
+        Check.eq(&quot;sum({\&quot;10\&quot;, \&quot;abc\&quot;, \&quot;-4\&quot;})&quot;, () -&gt; Args.sum(new String[] {&quot;10&quot;, &quot;abc&quot;, &quot;-4&quot;}), 6L);
+        Check.eq(&quot;sum({})&quot;, () -&gt; Args.sum(new String[] {}), 0L);
+        Check.eq(&quot;sum({\&quot; 7 \&quot;, \&quot;9999999999\&quot;})&quot;, () -&gt; Args.sum(new String[] {&quot; 7 &quot;, &quot;9999999999&quot;}), 10000000006L);
+        Check.done();
+    }
+}</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Args</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Long</span><span class="p">.</span><span class="na">parseLong</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">trim</span><span class="p">());</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">NumberFormatException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="c1">// not a number: skip it</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">total</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Args {
+    static long sum(String[] args) {
+        long total = 0;
+        for (String a : args) {
+            try {
+                total += Long.parseLong(a.trim());
+            } catch (NumberFormatException e) {
+                // not a number: skip it
+            }
+        }
+        return total;
+    }
+}</textarea></div><p><strong>Line by line.</strong> The enhanced <code>for</code> loop visits each string. <code>trim()</code> removes surrounding spaces, so <code>" 7 "</code> parses. <code>Long.parseLong</code> converts text to a <code>long</code> and throws <code>NumberFormatException</code> for anything else; the <code>catch</code> block deliberately does nothing, which skips that argument. Exceptions are covered properly in Module 8; here they are a simple "try this, and if it fails do that".</p></div></details></div>
+<h2 id="1-6-jshell-jdk-versions-and-the-ecosystem"><a class="anchor" href="#1-6-jshell-jdk-versions-and-the-ecosystem">#</a>1.6 jshell, JDK versions and the ecosystem</h2>
+<p><strong>jshell</strong> (Java 9) is an interactive shell: type expressions and see results immediately, without classes or <code>main</code>.</p>
+<div class="code" data-lang="text" data-mode=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">$ jshell
+</span><span class="ln">jshell&gt; 7 / 2
+</span><span class="ln">$1 ==&gt; 3
+</span><span class="ln">jshell&gt; 7 / 2.0
+</span><span class="ln">$2 ==&gt; 3.5
+</span><span class="ln">jshell&gt; "Java".repeat(3)
+</span><span class="ln">$3 ==&gt; "JavaJavaJava"
+</span><span class="ln">jshell&gt; /exit
+</span></code></pre><textarea class="raw" hidden>$ jshell
+jshell&gt; 7 / 2
+$1 ==&gt; 3
+jshell&gt; 7 / 2.0
+$2 ==&gt; 3.5
+jshell&gt; &quot;Java&quot;.repeat(3)
+$3 ==&gt; &quot;JavaJavaJava&quot;
+jshell&gt; /exit</textarea></div>
+<p><strong>The JDK and the JVM.</strong> The <strong>JDK</strong> (Java Development Kit) contains the compiler <code>javac</code>, the launcher <code>java</code>, tools such as <code>javap</code>, <code>jshell</code>, <code>jdb</code> (debugger), <code>jcmd</code> and <code>jfr</code> (diagnostics), and the standard library. Distributions (Eclipse Temurin, Oracle JDK, Amazon Corretto, Azul Zulu, Red Hat build of OpenJDK) all build from the open-source <strong>OpenJDK</strong> project.</p>
+<p><strong>Versions.</strong> A new Java version ships every six months, in March and September. Every two years one is a <strong>long-term support (LTS)</strong> release that vendors maintain for years: Java 17 (2021), 21 (2023) and <strong>25 (2025)</strong>. New features often arrive first as <em>preview</em> features, enabled with <code>--enable-preview</code>, before becoming permanent.</p>
+<p><strong>The language and the platform.</strong> "Java" is three things: the <strong>language</strong> (defined by the Java Language Specification), the <strong>JVM</strong> (defined by the JVM Specification), and the <strong>standard library</strong> (<code>java.base</code> and other modules). Other languages compile to JVM bytecode too, notably Kotlin, Scala and Clojure, and share the same libraries and runtime.</p>
+<div class="quiz" data-qid="01-how-java-works-q7" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="01-how-java-works-q7"><span class="opt-text">Java 25 is a long-term-support release</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-how-java-works-q7"><span class="opt-text">Kotlin and Scala programs also run on the JVM</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-how-java-works-q7"><span class="opt-text">OpenJDK and Oracle JDK are unrelated code bases</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-how-java-works-q7"><span class="opt-text">jshell evaluates Java expressions interactively</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-how-java-works-q7"><span class="opt-text">A new Java version is released once every five years</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Since Java 10 (2018) the release cadence has been every six months, with an LTS every two years since Java 17.</p></div></div>
+<div class="exercise" data-eid="01-how-java-works-ex5"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Count the vowels</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>vowels(String s)</code> in class <code>Text</code> that counts the vowels <code>a e i o u</code> in a string, ignoring case. Use <code>toLowerCase()</code>, <code>charAt(i)</code> and a loop, or <code>indexOf</code>.</p></div><textarea class="ex-starter" hidden>class Text {
+    static int vowels(String s) {
+        return 0;
+    }
+}</textarea><textarea class="ex-tests" hidden>class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;vowels(\&quot;Java\&quot;)&quot;, () -&gt; Text.vowels(&quot;Java&quot;), 2);
+        Check.eq(&quot;vowels(\&quot;AEIOU xyz\&quot;)&quot;, () -&gt; Text.vowels(&quot;AEIOU xyz&quot;), 5);
+        Check.eq(&quot;vowels(\&quot;\&quot;)&quot;, () -&gt; Text.vowels(&quot;&quot;), 0);
+        Check.eq(&quot;vowels(\&quot;rhythm\&quot;)&quot;, () -&gt; Text.vowels(&quot;rhythm&quot;), 0);
+        Check.eq(&quot;vowels(\&quot;Write once, run anywhere\&quot;)&quot;, () -&gt; Text.vowels(&quot;Write once, run anywhere&quot;), 8);
+        Check.done();
+    }
+}</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled and run with javac/java (JDK 25) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 checks your code must pass</summary><div class="answer-body"><ul><li><code>vowels(\&quot;Java\&quot;)</code></li><li><code>vowels(\&quot;AEIOU xyz\&quot;)</code></li><li><code>vowels(\&quot;\&quot;)</code></li><li><code>vowels(\&quot;rhythm\&quot;)</code></li><li><code>vowels(\&quot;Write once, run anywhere\&quot;)</code></li></ul><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"vowels(\"Java\")"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">.</span><span class="na">vowels</span><span class="p">(</span><span class="s">"Java"</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"vowels(\"AEIOU xyz\")"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">.</span><span class="na">vowels</span><span class="p">(</span><span class="s">"AEIOU xyz"</span><span class="p">),</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"vowels(\"\")"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">.</span><span class="na">vowels</span><span class="p">(</span><span class="s">""</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"vowels(\"rhythm\")"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">.</span><span class="na">vowels</span><span class="p">(</span><span class="s">"rhythm"</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"vowels(\"Write once, run anywhere\")"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Text</span><span class="p">.</span><span class="na">vowels</span><span class="p">(</span><span class="s">"Write once, run anywhere"</span><span class="p">),</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">done</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;vowels(\&quot;Java\&quot;)&quot;, () -&gt; Text.vowels(&quot;Java&quot;), 2);
+        Check.eq(&quot;vowels(\&quot;AEIOU xyz\&quot;)&quot;, () -&gt; Text.vowels(&quot;AEIOU xyz&quot;), 5);
+        Check.eq(&quot;vowels(\&quot;\&quot;)&quot;, () -&gt; Text.vowels(&quot;&quot;), 0);
+        Check.eq(&quot;vowels(\&quot;rhythm\&quot;)&quot;, () -&gt; Text.vowels(&quot;rhythm&quot;), 0);
+        Check.eq(&quot;vowels(\&quot;Write once, run anywhere\&quot;)&quot;, () -&gt; Text.vowels(&quot;Write once, run anywhere&quot;), 8);
+        Check.done();
+    }
+}</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kd">class</span> <span class="nc">Text</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">vowels</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">lower</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">toLowerCase</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">lower</span><span class="p">.</span><span class="na">length</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lower</span><span class="p">.</span><span class="na">charAt</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="s">"aeiou"</span><span class="p">.</span><span class="na">indexOf</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>class Text {
+    static int vowels(String s) {
+        String lower = s.toLowerCase();
+        int count = 0;
+        for (int i = 0; i &lt; lower.length(); i++) {
+            char c = lower.charAt(i);
+            if (&quot;aeiou&quot;.indexOf(c) &gt;= 0) {
+                count++;
+            }
+        }
+        return count;
+    }
+}</textarea></div><p><strong>Line by line.</strong> <code>toLowerCase()</code> returns a new string (strings are immutable, Module 4), so the comparison only needs lowercase vowels. <code>charAt(i)</code> returns the <code>char</code> at position <code>i</code>, from <code>0</code> to <code>length() - 1</code>. <code>"aeiou".indexOf(c)</code> returns the position of <code>c</code> in the vowel string, or <code>-1</code> if it isn't there, which is a compact membership test.</p></div></details></div>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> Why can the same <code>Main.class</code> file run on Windows, Linux and macOS, while a compiled C program can't?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>The class file contains bytecode for the JVM's abstract machine, not instructions for a particular processor or operating-system calling convention. Each platform has a JVM that understands the same bytecode format (defined by the JVM Specification) and implements the standard library on top of that platform's system calls. A C compiler instead emits the target's machine code and links against its system libraries, so the executable only runs where those match.</p></div></details>
+<p><strong>2.</strong> A program prints <code>x = 10</code> when it should print <code>x = 7</code>, and contains the line <code>System.out.println("x = " + a + b);</code> with <code>a = 1</code> and <code>b = 0</code>. Explain.</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>String concatenation is evaluated left to right. <code>"x = " + a</code> gives <code>"x = 1"</code>, and <code>+ b</code> appends <code>"0"</code>, giving <code>"x = 10"</code>. The author meant <code>"x = " + (a + b)</code>, which would still print <code>x = 1</code> here; the intended <code>7</code> suggests different values, but the lesson is the same: once the left operand of <code>+</code> is a <code>String</code>, every following <code>+</code> is concatenation until parentheses change the order.</p></div></details>
+<p><strong>3.</strong> What do you expect to happen to the speed of a CPU-heavy loop during the first second of a Java program's life, and why?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>It speeds up. The loop starts in the interpreter. After it has run enough iterations, the JVM's profiling triggers JIT compilation, first by C1 (fast compile, moderate optimisation) and then by C2 (slower compile, aggressive optimisation using the gathered profile). Long loops can even switch to compiled code in the middle of running, through on-stack replacement. This warm-up is why Java benchmarks must run code many times before measuring (Module 22).</p></div></details>
+<h2 id="module-project-a-text-statistics-tool"><a class="anchor" href="#module-project-a-text-statistics-tool">#</a>Module project: a text-statistics tool</h2>
+<p><strong>Goal.</strong> Read any text from standard input and print:</p>
+<ul>
+<li>the number of lines, words and characters (like the Unix <code>wc</code> command);</li>
+<li>the longest word;</li>
+<li>a histogram of letter frequencies (case-insensitive, letters <code>a</code>–<code>z</code> only), with bars scaled so the most common letter gets 40 <code>#</code> characters, listing only letters that occur.</li>
+</ul>
+<p>Use only what this module covered plus arrays: <code>Scanner</code> or reading line by line, <code>String</code> methods, loops and <code>printf</code>.</p>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="java" data-mode=""><div class="code-head"><span class="code-label">Java</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">words</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">chars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">longest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="o">[</span><span class="mi">26</span><span class="o">]</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="p">.</span><span class="na">hasNextLine</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="n">lines</span><span class="o">++</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="n">chars</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="na">length</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">              </span><span class="c1">// +1 for the newline</span>
+</span><span class="ln"><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="na">trim</span><span class="p">().</span><span class="na">split</span><span class="p">(</span><span class="s">"\\s+"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">w</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">continue</span><span class="p">;</span>
+</span><span class="ln"><span class="w">                </span><span class="p">}</span>
+</span><span class="ln"><span class="w">                </span><span class="n">words</span><span class="o">++</span><span class="p">;</span>
+</span><span class="ln"><span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">clean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="na">replaceAll</span><span class="p">(</span><span class="s">"[^A-Za-z']"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">clean</span><span class="p">.</span><span class="na">length</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">longest</span><span class="p">.</span><span class="na">length</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">longest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clean</span><span class="p">;</span>
+</span><span class="ln"><span class="w">                </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="na">length</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Character</span><span class="p">.</span><span class="na">toLowerCase</span><span class="p">(</span><span class="n">line</span><span class="p">.</span><span class="na">charAt</span><span class="p">(</span><span class="n">i</span><span class="p">));</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="sc">'a'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="sc">'z'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">counts</span><span class="o">[</span><span class="n">c</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="sc">'a'</span><span class="o">]++</span><span class="p">;</span>
+</span><span class="ln"><span class="w">                </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"lines: %d, words: %d, characters: %d%n"</span><span class="p">,</span><span class="w"> </span><span class="n">lines</span><span class="p">,</span><span class="w"> </span><span class="n">words</span><span class="p">,</span><span class="w"> </span><span class="n">chars</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"longest word: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">longest</span><span class="p">);</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">counts</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">max</span><span class="p">(</span><span class="n">max</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">26</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">counts</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="k">continue</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">round</span><span class="p">(</span><span class="mf">40.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">counts</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">max</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%c %4d %s%n"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="sc">'a'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">counts</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">,</span><span class="w"> </span><span class="s">"#"</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">bar</span><span class="p">));</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int lines = 0, words = 0, chars = 0;
+        String longest = &quot;&quot;;
+        int[] counts = new int[26];
+
+        while (in.hasNextLine()) {
+            String line = in.nextLine();
+            lines++;
+            chars += line.length() + 1;              // +1 for the newline
+            for (String w : line.trim().split(&quot;\\s+&quot;)) {
+                if (w.isEmpty()) {
+                    continue;
+                }
+                words++;
+                String clean = w.replaceAll(&quot;[^A-Za-z&#x27;]&quot;, &quot;&quot;);
+                if (clean.length() &gt; longest.length()) {
+                    longest = clean;
+                }
+            }
+            for (int i = 0; i &lt; line.length(); i++) {
+                char c = Character.toLowerCase(line.charAt(i));
+                if (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;) {
+                    counts[c - &#x27;a&#x27;]++;
+                }
+            }
+        }
+
+        System.out.printf(&quot;lines: %d, words: %d, characters: %d%n&quot;, lines, words, chars);
+        System.out.println(&quot;longest word: &quot; + longest);
+
+        int max = 0;
+        for (int c : counts) {
+            max = Math.max(max, c);
+        }
+        for (int i = 0; i &lt; 26; i++) {
+            if (counts[i] == 0) {
+                continue;
+            }
+            int bar = (int) Math.round(40.0 * counts[i] / max);
+            System.out.printf(&quot;%c %4d %s%n&quot;, (char) (&#x27;a&#x27; + i), counts[i], &quot;#&quot;.repeat(bar));
+        }
+    }
+}</textarea><textarea class="stdin-default" hidden>It was the best of times, it was the worst of times,
+it was the age of wisdom, it was the age of foolishness,
+it was the epoch of belief, it was the epoch of incredulity.
+</textarea></div>
+<p><strong>Reading input.</strong> <code>hasNextLine()</code> is true while input remains, so the loop processes every line, however many there are. <code>chars</code> adds one for each line's newline, as <code>wc -c</code> would count it.</p>
+<p><strong>Words.</strong> <code>line.trim().split("\\s+")</code> splits on runs of whitespace (a regular expression, Module 13). Trimming first avoids an empty first element when a line starts with spaces, and the <code>isEmpty</code> check skips the single empty string that an empty line produces. <code>replaceAll("[^A-Za-z']", "")</code> strips punctuation such as the comma in <code>times,</code> before comparing lengths, keeping apostrophes inside words.</p>
+<p><strong>Letter counts.</strong> An <code>int[26]</code> array has one counter per letter. <code>c - 'a'</code> converts a letter to an index from 0 to 25, because <code>char</code> values are numbers (their UTF-16 codes) and the letters are consecutive. <code>Character.toLowerCase</code> makes the count case-insensitive.</p>
+<p><strong>The histogram.</strong> The scale factor <code>40.0 * counts[i] / max</code> uses <code>40.0</code> so the arithmetic is floating-point; <code>Math.round</code> rounds to the nearest whole number of characters. <code>"#".repeat(bar)</code> builds the bar, and <code>(char) ('a' + i)</code> turns the index back into a letter for printing.</p>
+<p><strong>Extensions.</strong> Sort the histogram by frequency (Module 10), report the 10 most frequent words with a <code>HashMap&lt;String, Integer&gt;</code>, and read a file given as a command-line argument with <code>Files.readAllLines</code> (Module 14).</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="01-how-java-works">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><span></span><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
