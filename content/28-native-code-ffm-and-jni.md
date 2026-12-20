@@ -254,7 +254,7 @@ class Main {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment cString = arena.allocateFrom("Grüße, native world");        // UTF-8, NUL-terminated
             long len = (long) STRLEN.invokeExact(cString);
-            System.out.println("strlen = " + len + " bytes for " + "Grüße, native world".length() + " Java chars");
+            System.out.println("strlen = " + len + " bytes for 19 Java chars (two of them take 2 bytes in UTF-8)");
         }
 
         System.out.println("cos(pi/3) via C = " + (double) COS.invokeExact(Math.PI / 3));
@@ -275,6 +275,15 @@ class Main {
 - **Mapping types**: C `int` → `JAVA_INT`, `long` on 64-bit Linux/macOS → `JAVA_LONG` (but 32-bit on Windows!), `size_t` → `JAVA_LONG`, `double` → `JAVA_DOUBLE`, any pointer → `ADDRESS`. `Linker.nativeLinker().canonicalLayouts()` gives the right layout for `"long"`, `"size_t"` and the like on the current platform.
 
 **Your own libraries.** `SymbolLookup.libraryLookup(Path.of("libphysics.so"), arena)` loads a shared library (`.so`, `.dylib`, `.dll`), and `find` locates its functions in the same way. Compile the C side with `gcc -shared -fPIC -O2 physics.c -o libphysics.so`.
+
+:::quiz single
+A C function is declared `int count(const double *values, size_t n);` on 64-bit Linux. Which `FunctionDescriptor` matches it?
+- [ ] `FunctionDescriptor.of(JAVA_INT, JAVA_DOUBLE, JAVA_LONG)`
+- [x] `FunctionDescriptor.of(JAVA_INT, ADDRESS, JAVA_LONG)`
+- [ ] `FunctionDescriptor.of(JAVA_LONG, ADDRESS, JAVA_INT)`
+- [ ] `FunctionDescriptor.ofVoid(ADDRESS, JAVA_LONG, JAVA_INT)`
+> The result type comes first. Any pointer, whatever it points to, is an `ADDRESS`; `size_t` is 64 bits on 64-bit Linux, so `JAVA_LONG`.
+:::
 
 ## 28.5 Calling back into Java: upcalls
 
@@ -589,7 +598,7 @@ The descriptor used `JAVA_LONG` for C's `long`. On 64-bit Linux and macOS (the L
 
 - call `strlen`, `getpid` and `getenv` (handling a `NULL` result);
 - call `clock_gettime(CLOCK_MONOTONIC, struct timespec *)` with a struct layout and use it to time Java code;
-- sort 200,000 integers in native memory with `qsort` and a Java comparator upcall, check the result, and compare with `Arrays.sort`;
+- sort 100,000 integers in native memory with `qsort` and a Java comparator upcall, check the result, and compare with `Arrays.sort`;
 - store a 2D grid of structs off-heap, run a few steps of a heat-diffusion stencil on it, and check that the total energy is conserved;
 - free everything deterministically with one arena.
 
@@ -676,7 +685,7 @@ class Main {
     public static void main(String[] args) throws Throwable {
         try (Arena arena = Arena.ofConfined()) {
             // 1. Simple calls
-            System.out.println("strlen(\"naïve café\") = " + Libc.strlen(arena, "naïve café") + " bytes");
+            System.out.println("strlen of a 10-letter word with two accents = " + Libc.strlen(arena, "na\u00efve caf\u00e9") + " bytes");
             System.out.println("getpid() = " + (int) Libc.GETPID.invokeExact() + ", Java says " + ProcessHandle.current().pid());
             String path = Libc.getenv(arena, "PATH");
             System.out.println("getenv(PATH) " + (path == null ? "is not set" : "starts with " + path.substring(0, Math.min(20, path.length()))));
@@ -687,13 +696,13 @@ class Main {
             long c0 = Libc.monotonicNanos(ts);
             long j0 = System.nanoTime();
             double s = 0;
-            for (int i = 1; i <= 5_000_000; i++) s += 1.0 / i;
+            for (int i = 1; i <= 2_000_000; i++) s += 1.0 / i;
             long c1 = Libc.monotonicNanos(ts), j1 = System.nanoTime();
             System.out.printf("harmonic sum %.6f; clock_gettime says %.1f ms, System.nanoTime says %.1f ms%n",
                     s, (c1 - c0) / 1e6, (j1 - j0) / 1e6);
 
             // 3. qsort with a Java comparator
-            int n = 200_000;
+            int n = 100_000;
             int[] data = new Random(42).ints(n).toArray();
             MemorySegment nativeData = arena.allocateFrom(JAVA_INT, data);
             MemorySegment cmp = Libc.upcall(Main.class, "compareInts",
@@ -756,7 +765,7 @@ class Main {
 
 **Structs by pointer.** `clock_gettime` fills a `struct timespec` whose address we pass. The layout names its fields, so offsets are looked up, never hard-coded. Both clocks measure the same interval; the JDK's `System.nanoTime` uses the same system call on Linux.
 
-**Upcalls.** `qsort` calls the Java comparator roughly n log n ≈ 3.5 million times, each crossing from C into Java. The timing shows why that's slower than `Arrays.sort` running entirely in JIT-compiled Java: the boundary crossing, not the comparison, dominates. Use upcalls when C must call you, not to sort Java data.
+**Upcalls.** `qsort` calls the Java comparator roughly n log₂ n ≈ 1.7 million times, each crossing from C into Java. The timing shows why that's slower than `Arrays.sort` running entirely in JIT-compiled Java: the boundary crossing, not the comparison, dominates. Use upcalls when C must call you, not to sort Java data.
 
 **Structs off-heap.** The heat grid is an array of 16-byte `Cell` structs (8-byte double, 4-byte int, 4 bytes of padding). The stencil reads and writes through offsets computed from the layout, double-buffering between two segments. With insulated borders (each edge cell uses itself as its missing neighbour), the update only moves heat around, so total energy is conserved, as the output shows, while the hot disc spreads out.
 
