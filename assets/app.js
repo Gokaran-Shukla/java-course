@@ -67,6 +67,11 @@
     (src.match(IMPORT_RE) || []).forEach((l) => { l = l.trim(); if (!seen.includes(l)) seen.push(l); });
     return seen.join("\n") + "\n" + src.replace(IMPORT_RE, "");
   };
+  // Compiler Explorer's JVM writes stdout in ASCII, turning é into "?". For programs with non-ASCII text, a static
+  // initializer (inserted on the same line as main, so line numbers don't move) switches stdout/stderr to UTF-8.
+  const UTF8_INIT = "static { java.util.function.Function<java.io.FileDescriptor, java.io.PrintStream> __ps = fd -> new java.io.PrintStream(new java.io.FileOutputStream(fd), true, java.nio.charset.StandardCharsets.UTF_8); System.setOut(__ps.apply(java.io.FileDescriptor.out)); System.setErr(__ps.apply(java.io.FileDescriptor.err)); } ";
+  const MAIN_RE = /((?:public\s+)?static\s+(?:public\s+)?void\s+main\s*\()/;
+  const withUtf8 = (src) => (/[^\x00-\x7f]|\\u[0-9a-fA-F]{4}/.test(src) && MAIN_RE.test(src)) ? src.replace(MAIN_RE, UTF8_INIT + "$1") : null;
   const unpublic = (src) => src.replace(/^(\s*)public\s+((?:(?:final|abstract|sealed|non-sealed|strictfp)\s+)*(?:class|interface|record|enum|@interface)\s)/gm, "$1$2");
 
   async function fetchJSON(url, body, timeoutMs) {
@@ -80,7 +85,15 @@
     } finally { clearTimeout(t); }
   }
   const CRun = {
-    async run(src, { stdin = "", extra = [], timeoutMs = 60000 } = {}) {
+    async run(src, opts = {}) {
+      const u = withUtf8(src);
+      if (u) {
+        const r = await CRun.runRaw(u, opts);
+        if (r.compiled || !/initializer|interface|record|enum/.test(r.diag)) return r;   // our insertion was not the problem
+      }
+      return CRun.runRaw(src, opts);
+    },
+    async runRaw(src, { stdin = "", extra = [], timeoutMs = 60000 } = {}) {
       const j = await fetchJSON(`https://godbolt.org/api/compiler/${GODBOLT_ID}/compile`, {
         source: unpublic(src), lang: "java", allowStoreCodeDebug: false,
         options: { userArguments: ["-Xlint:all,-serial"].concat(extra).join(" "), executeParameters: { args: [], stdin },
