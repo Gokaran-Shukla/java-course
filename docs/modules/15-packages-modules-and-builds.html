@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packages, Modules and Builds · Java Mastery</title>
+<meta name="description" content="An interactive Java programming course from first program to the JVM, with tutorials, diagrams and step-by-step memory visualizations of the stack and heap, single- and multiple-answer quizzes and an auto-graded exercise for every concept, and an ambitious project after every module, all with line-by-line solutions. Readers compile and run Java in the browser. Similar to an online textbook or tutorial site.">
+<meta name="description" content="Learn Java from the first class to the JVM: objects, types, collections, streams, concurrency and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b5482a'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold'>J</text></svg>">
+<script>try{var t=localStorage.getItem('jm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html"><span class="logo">J</span> <span>Java Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="../modules/01-how-java-works.html" data-mod="01-how-java-works"><span class="mnum">1</span><span class="mtitle">How Java Works</span><span class="mprog" data-mod="01-how-java-works"></span></a></li><li class=""><a href="../modules/02-types-and-operators.html" data-mod="02-types-and-operators"><span class="mnum">2</span><span class="mtitle">Types, Values and Operators</span><span class="mprog" data-mod="02-types-and-operators"></span></a></li><li class=""><a href="../modules/03-control-flow-and-methods.html" data-mod="03-control-flow-and-methods"><span class="mnum">3</span><span class="mtitle">Control Flow and Methods</span><span class="mprog" data-mod="03-control-flow-and-methods"></span></a></li><li class=""><a href="../modules/04-arrays-and-strings.html" data-mod="04-arrays-and-strings"><span class="mnum">4</span><span class="mtitle">Arrays and Strings</span><span class="mprog" data-mod="04-arrays-and-strings"></span></a></li><li class=""><a href="../modules/05-classes-and-objects.html" data-mod="05-classes-and-objects"><span class="mnum">5</span><span class="mtitle">Classes and Objects</span><span class="mprog" data-mod="05-classes-and-objects"></span></a></li><li class="side-part">Part II · Object-Oriented and Typed Design</li><li class=""><a href="../modules/06-inheritance-and-polymorphism.html" data-mod="06-inheritance-and-polymorphism"><span class="mnum">6</span><span class="mtitle">Inheritance and Polymorphism</span><span class="mprog" data-mod="06-inheritance-and-polymorphism"></span></a></li><li class=""><a href="../modules/07-interfaces-records-enums-sealed.html" data-mod="07-interfaces-records-enums-sealed"><span class="mnum">7</span><span class="mtitle">Interfaces, Records, Enums and Sealed Types</span><span class="mprog" data-mod="07-interfaces-records-enums-sealed"></span></a></li><li class=""><a href="../modules/08-exceptions.html" data-mod="08-exceptions"><span class="mnum">8</span><span class="mtitle">Exceptions and Error Handling</span><span class="mprog" data-mod="08-exceptions"></span></a></li><li class=""><a href="../modules/09-generics.html" data-mod="09-generics"><span class="mnum">9</span><span class="mtitle">Generics</span><span class="mprog" data-mod="09-generics"></span></a></li><li class="side-part">Part III · The Standard Library</li><li class=""><a href="../modules/10-collections.html" data-mod="10-collections"><span class="mnum">10</span><span class="mtitle">The Collections Framework</span><span class="mprog" data-mod="10-collections"></span></a></li><li class=""><a href="../modules/11-lambdas-and-functional-interfaces.html" data-mod="11-lambdas-and-functional-interfaces"><span class="mnum">11</span><span class="mtitle">Lambdas and Functional Interfaces</span><span class="mprog" data-mod="11-lambdas-and-functional-interfaces"></span></a></li><li class=""><a href="../modules/12-streams.html" data-mod="12-streams"><span class="mnum">12</span><span class="mtitle">Streams</span><span class="mprog" data-mod="12-streams"></span></a></li><li class=""><a href="../modules/13-text-regex-and-time.html" data-mod="13-text-regex-and-time"><span class="mnum">13</span><span class="mtitle">Text, Regular Expressions and Dates</span><span class="mprog" data-mod="13-text-regex-and-time"></span></a></li><li class=""><a href="../modules/14-io-and-nio.html" data-mod="14-io-and-nio"><span class="mnum">14</span><span class="mtitle">Files and I/O</span><span class="mprog" data-mod="14-io-and-nio"></span></a></li><li class="active"><a href="../modules/15-packages-modules-and-builds.html" data-mod="15-packages-modules-and-builds"><span class="mnum">15</span><span class="mtitle">Packages, Modules and Builds</span><span class="mprog" data-mod="15-packages-modules-and-builds"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="15-packages-modules-and-builds">
+  <div class="module-hero">
+    <div class="kicker">Module 15 <span class="pill focus">★★☆ Important</span><span class="pill">⏱ 7 h</span><span class="pill">3 quizzes</span><span class="pill">2 exercises</span><span class="pill">0 memory diagrams</span></div>
+    <h1>Packages, Modules and Builds</h1>
+    <p class="lede">Organising code into packages and the matching directory layout; imports, static imports and name clashes; package-private access as a design tool; the classpath, class loading and JAR files with manifests; the Java Platform Module System (module-info.java, requires, exports, opens, transitive, services with uses/provides); strong encapsulation; the standard project layout; Maven and Gradle builds, dependencies, scopes and the lifecycle; semantic versioning and dependency conflicts; Javadoc; jlink and jpackage for distribution; the source-code launcher. Project: a mini build tool that resolves module dependencies, computes a build order, detects cycles and enforces exports.</p>
+    <div class="mod-score" data-mod="15-packages-modules-and-builds"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#15-1-packages">15.1 Packages</a></li><li><a href="#15-2-the-classpath-class-loading-and-jar-files">15.2 The classpath, class loading and JAR files</a></li><li><a href="#15-3-the-java-platform-module-system">15.3 The Java Platform Module System</a></li><li><a href="#15-4-services-with-serviceloader">15.4 Services with ServiceLoader</a></li><li><a href="#15-5-build-tools-maven-and-gradle">15.5 Build tools: Maven and Gradle</a></li><li><a href="#15-6-semantic-versioning">15.6 Semantic versioning</a></li><li><a href="#15-7-documentation-and-distribution">15.7 Documentation and distribution</a></li><li><a href="#challenge-questions">Challenge questions</a></li><li><a href="#module-project-a-mini-build-tool">Module project: a mini build tool</a></li></ol></details>
+  <p>Small programs fit in one file. Real programs have hundreds of classes, depend on libraries written by others, and must be compiled, tested, packaged and shipped. This module covers the structures Java provides for that: <strong>packages</strong> (namespaces and access boundaries), <strong>JAR files</strong> and the <strong>classpath</strong>, the <strong>module system</strong> (explicit dependencies and strong encapsulation), and the <strong>build tools</strong> (Maven, Gradle) that every professional Java project uses.</p>
+<p>Because the course's runner compiles a single file, most code in this module is shown as files you would create in a real project; the exercises and the project model the same ideas in plain Java.</p>
+<h2 id="15-1-packages"><a class="anchor" href="#15-1-packages">#</a>15.1 Packages</h2>
+<p>A <strong>package</strong> groups related types and gives them a namespace. The <code>package</code> declaration must be the first statement of a file, and the source directory structure mirrors the package name:</p>
+<div class="code" data-lang="text" data-mode=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">my-app/
+</span><span class="ln">└── src/main/java/
+</span><span class="ln">    └── org/example/shop/
+</span><span class="ln">        ├── App.java                    package org.example.shop;
+</span><span class="ln">        ├── model/
+</span><span class="ln">        │   ├── Product.java            package org.example.shop.model;
+</span><span class="ln">        │   └── Order.java              package org.example.shop.model;
+</span><span class="ln">        └── pricing/
+</span><span class="ln">            ├── PriceCalculator.java    package org.example.shop.pricing;
+</span><span class="ln">            └── TaxRules.java           package org.example.shop.pricing;   (package-private helper)
+</span></code></pre><textarea class="raw" hidden>my-app/
+└── src/main/java/
+    └── org/example/shop/
+        ├── App.java                    package org.example.shop;
+        ├── model/
+        │   ├── Product.java            package org.example.shop.model;
+        │   └── Order.java              package org.example.shop.model;
+        └── pricing/
+            ├── PriceCalculator.java    package org.example.shop.pricing;
+            └── TaxRules.java           package org.example.shop.pricing;   (package-private helper)</textarea></div>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">package</span><span class="w"> </span><span class="nn">org.example.shop.pricing</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.math.BigDecimal</span><span class="p">;</span><span class="w">                    </span><span class="c1">// single-type import</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.*</span><span class="p">;</span><span class="w">                             </span><span class="c1">// on-demand import (all public types of java.util)</span>
+</span><span class="ln"><span class="kn">import static</span><span class="w"> </span><span class="nn">java.math.RoundingMode.HALF_EVEN</span><span class="p">;</span><span class="w"> </span><span class="c1">// static import of a constant</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">org.example.shop.model.Order</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">public</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PriceCalculator</span><span class="w"> </span><span class="p">{</span><span class="w">            </span><span class="c1">// public: usable from other packages</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">BigDecimal</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">Order</span><span class="w"> </span><span class="n">order</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">BigDecimal</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TaxRules</span><span class="p">.</span><span class="na">applyTax</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="na">subtotal</span><span class="p">());</span><span class="w">   </span><span class="c1">// same package: no import needed</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">sum</span><span class="p">.</span><span class="na">setScale</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">HALF_EVEN</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TaxRules</span><span class="w"> </span><span class="p">{</span><span class="w">                          </span><span class="c1">// no modifier: package-private, invisible outside pricing</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">BigDecimal</span><span class="w"> </span><span class="nf">applyTax</span><span class="p">(</span><span class="n">BigDecimal</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">amount</span><span class="p">.</span><span class="na">multiply</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BigDecimal</span><span class="p">(</span><span class="s">"1.15"</span><span class="p">));</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>package org.example.shop.pricing;
+
+import java.math.BigDecimal;                    // single-type import
+import java.util.*;                             // on-demand import (all public types of java.util)
+import static java.math.RoundingMode.HALF_EVEN; // static import of a constant
+import org.example.shop.model.Order;
+
+public final class PriceCalculator {            // public: usable from other packages
+    public BigDecimal total(Order order) {
+        BigDecimal sum = TaxRules.applyTax(order.subtotal());   // same package: no import needed
+        return sum.setScale(2, HALF_EVEN);
+    }
+}
+
+final class TaxRules {                          // no modifier: package-private, invisible outside pricing
+    static BigDecimal applyTax(BigDecimal amount) {
+        return amount.multiply(new BigDecimal(&quot;1.15&quot;));
+    }
+}</textarea></div>
+<ul>
+<li><strong>Naming:</strong> reverse domain names (<code>org.example.shop</code>, <code>com.google.common</code>), all lowercase. A type's <strong>fully qualified name</strong> is <code>org.example.shop.pricing.PriceCalculator</code>.</li>
+<li><strong>Imports</strong> are only a shorthand for names; they don't load or include anything. <code>java.lang</code> is imported automatically. If two imported packages contain the same simple name (<code>java.util.List</code> and <code>java.awt.List</code>), import one explicitly or use fully qualified names.</li>
+<li><strong>Package-private</strong> (no modifier) is the default access: visible within the package only. It's a powerful design tool: a package can expose one small <code>public</code> class and hide all its helpers.</li>
+<li>Subpackages have <strong>no special access</strong> to their parent: <code>org.example.shop</code> and <code>org.example.shop.model</code> are unrelated packages as far as access is concerned.</li>
+<li>A file may contain at most one <code>public</code> top-level type, whose name must match the file name.</li>
+</ul>
+<div class="quiz" data-qid="15-packages-modules-and-builds-q1" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="15-packages-modules-and-builds-q1"><span class="opt-text">A class with no access modifier can be used only from its own package</span></label><label class="opt" data-correct="0"><input type="checkbox" name="15-packages-modules-and-builds-q1"><span class="opt-text"><code>import java.util.*;</code> makes the compiled program larger</span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-packages-modules-and-builds-q1"><span class="opt-text"><code>java.lang.String</code> can be used without an import</span></label><label class="opt" data-correct="0"><input type="checkbox" name="15-packages-modules-and-builds-q1"><span class="opt-text">Classes in <code>org.example.shop.model</code> can access package-private members of <code>org.example.shop</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-packages-modules-and-builds-q1"><span class="opt-text">The fully qualified name of a type includes its package</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Imports affect name lookup at compile time only. Packages form no hierarchy for access purposes.</p></div></div>
+<h2 id="15-2-the-classpath-class-loading-and-jar-files"><a class="anchor" href="#15-2-the-classpath-class-loading-and-jar-files">#</a>15.2 The classpath, class loading and JAR files</h2>
+<p>When the JVM needs a class, a <strong>class loader</strong> finds its <code>.class</code> file. On the <strong>classpath</strong>, the application class loader looks in each listed directory or JAR file for the path that matches the package: <code>org/example/shop/App.class</code>.</p>
+<div class="code" data-lang="bash" data-mode=""><div class="code-head"><span class="code-label">Shell</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1"># compile all sources into out/, keeping the package directories</span>
+</span><span class="ln">javac<span class="w"> </span>-d<span class="w"> </span>out<span class="w"> </span><span class="k">$(</span>find<span class="w"> </span>src/main/java<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.java'</span><span class="k">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># run: the classpath lists where to look for classes</span>
+</span><span class="ln">java<span class="w"> </span>-cp<span class="w"> </span>out:lib/gson-2.11.0.jar<span class="w"> </span>org.example.shop.App
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># package into a JAR (a ZIP file of classes plus a manifest)</span>
+</span><span class="ln">jar<span class="w"> </span>--create<span class="w"> </span>--file<span class="w"> </span>shop.jar<span class="w"> </span>--main-class<span class="w"> </span>org.example.shop.App<span class="w"> </span>-C<span class="w"> </span>out<span class="w"> </span>.
+</span><span class="ln">java<span class="w"> </span>-jar<span class="w"> </span>shop.jar
+</span><span class="ln">jar<span class="w"> </span>--list<span class="w"> </span>--file<span class="w"> </span>shop.jar<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</span></code></pre><textarea class="raw" hidden># compile all sources into out/, keeping the package directories
+javac -d out $(find src/main/java -name &#x27;*.java&#x27;)
+
+# run: the classpath lists where to look for classes
+java -cp out:lib/gson-2.11.0.jar org.example.shop.App
+
+# package into a JAR (a ZIP file of classes plus a manifest)
+jar --create --file shop.jar --main-class org.example.shop.App -C out .
+java -jar shop.jar
+jar --list --file shop.jar | head</textarea></div>
+<p>A <strong>JAR</strong> (Java ARchive) is a ZIP file containing class files, resources (images, configuration) and <code>META-INF/MANIFEST.MF</code>, which can name the <code>Main-Class</code> and a <code>Class-Path</code> of other JARs.</p>
+<p><strong>Class loaders form a hierarchy</strong> and delegate to their parent first: the <em>bootstrap</em> loader (core modules such as <code>java.base</code>), the <em>platform</em> loader (other JDK modules), and the <em>application</em> loader (your classpath). A class is identified by its name <strong>and</strong> its loader, which lets application servers load two versions of a library side by side. Classes are loaded <strong>lazily</strong>, the first time they're used, and initialised then (Module 5).</p>
+<p><strong>The classpath's weaknesses</strong> ("JAR hell"): if two JARs contain the same class, the first one on the path silently wins; a missing dependency is only discovered when some code path first needs it (<code>NoClassDefFoundError</code> at run time); and any public class in any JAR can be used by anyone, including internal implementation classes. The module system addresses all three.</p>
+<div class="quiz" data-qid="15-packages-modules-and-builds-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A program compiles, but at run time fails with <code>NoClassDefFoundError: com/google/gson/Gson</code>. What is the most likely cause?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="15-packages-modules-and-builds-q2"><span class="opt-text">A syntax error in <code>Gson.java</code></span></label><label class="opt" data-correct="1"><input type="radio" name="15-packages-modules-and-builds-q2"><span class="opt-text">The Gson JAR was on the classpath at compile time but not at run time</span></label><label class="opt" data-correct="0"><input type="radio" name="15-packages-modules-and-builds-q2"><span class="opt-text">The class was garbage-collected</span></label><label class="opt" data-correct="0"><input type="radio" name="15-packages-modules-and-builds-q2"><span class="opt-text"><code>Gson</code> isn't public</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The compiler and the JVM each need the dependency on their own path. Build tools manage both for you.</p></div></div>
+<h2 id="15-3-the-java-platform-module-system"><a class="anchor" href="#15-3-the-java-platform-module-system">#</a>15.3 The Java Platform Module System</h2>
+<p>Since Java 9, code can be organised into <strong>modules</strong>. A module is a set of packages with a <strong>descriptor</strong>, <code>module-info.java</code>, at the root of its source tree, declaring what it needs and what it offers.</p>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1">// src/org.example.shop/module-info.java</span>
+</span><span class="ln"><span class="kd">module</span> <span class="nc">org</span><span class="p">.</span><span class="na">example</span><span class="p">.</span><span class="na">shop</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">requires</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="na">net</span><span class="p">.</span><span class="na">http</span><span class="p">;</span><span class="w">                     </span><span class="c1">// a dependency on another module</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">requires</span><span class="w"> </span><span class="kd">transitive</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">example</span><span class="p">.</span><span class="na">money</span><span class="p">;</span><span class="w">      </span><span class="c1">// our users also get org.example.money</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">requires</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">lombok</span><span class="p">;</span><span class="w">                     </span><span class="c1">// needed at compile time only</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">exports</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">example</span><span class="p">.</span><span class="na">shop</span><span class="p">.</span><span class="na">api</span><span class="p">;</span><span class="w">               </span><span class="c1">// only this package is accessible to other modules</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">exports</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">example</span><span class="p">.</span><span class="na">shop</span><span class="p">.</span><span class="na">spi</span><span class="w"> </span><span class="kd">to</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">example</span><span class="p">.</span><span class="na">plugins</span><span class="p">;</span><span class="w">   </span><span class="c1">// qualified export</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">opens</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">example</span><span class="p">.</span><span class="na">shop</span><span class="p">.</span><span class="na">model</span><span class="w"> </span><span class="kd">to</span><span class="w"> </span><span class="n">com</span><span class="p">.</span><span class="na">fasterxml</span><span class="p">.</span><span class="na">jackson</span><span class="p">.</span><span class="na">databind</span><span class="p">;</span><span class="w">   </span><span class="c1">// allow deep reflection (Module 25)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">uses</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">example</span><span class="p">.</span><span class="na">shop</span><span class="p">.</span><span class="na">spi</span><span class="p">.</span><span class="na">PaymentProvider</span><span class="p">;</span><span class="w">  </span><span class="c1">// a service this module consumes</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">provides</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">example</span><span class="p">.</span><span class="na">shop</span><span class="p">.</span><span class="na">spi</span><span class="p">.</span><span class="na">PaymentProvider</span>
+</span><span class="ln"><span class="w">        </span><span class="kd">with</span><span class="w"> </span><span class="n">org</span><span class="p">.</span><span class="na">example</span><span class="p">.</span><span class="na">shop</span><span class="p">.</span><span class="na">internal</span><span class="p">.</span><span class="na">CardPayments</span><span class="p">;</span><span class="w">   </span><span class="c1">// a service implementation it offers</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>// src/org.example.shop/module-info.java
+module org.example.shop {
+    requires java.net.http;                     // a dependency on another module
+    requires transitive org.example.money;      // our users also get org.example.money
+    requires static lombok;                     // needed at compile time only
+
+    exports org.example.shop.api;               // only this package is accessible to other modules
+    exports org.example.shop.spi to org.example.plugins;   // qualified export
+    opens org.example.shop.model to com.fasterxml.jackson.databind;   // allow deep reflection (Module 25)
+
+    uses org.example.shop.spi.PaymentProvider;  // a service this module consumes
+    provides org.example.shop.spi.PaymentProvider
+        with org.example.shop.internal.CardPayments;   // a service implementation it offers
+}</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requires M</code></td>
+<td>this module reads module M; compiling or starting without M fails immediately</td>
+</tr>
+<tr>
+<td><code>requires transitive M</code></td>
+<td>modules that require us also read M (for types in our API)</td>
+</tr>
+<tr>
+<td><code>exports p</code></td>
+<td>public types in package <code>p</code> are accessible to other modules; <strong>everything else is hidden</strong>, even <code>public</code> classes</td>
+</tr>
+<tr>
+<td><code>exports p to M</code></td>
+<td>only module M may access <code>p</code></td>
+</tr>
+<tr>
+<td><code>opens p</code></td>
+<td>allow reflective access to all members of <code>p</code> at run time (frameworks, serialisers)</td>
+</tr>
+<tr>
+<td><code>uses S</code> / <code>provides S with Impl</code></td>
+<td>service loading through <code>java.util.ServiceLoader</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What modules give you:</strong></p>
+<ol>
+<li><strong>Reliable configuration:</strong> missing or duplicate modules are detected when the program starts, not hours later.</li>
+<li><strong>Strong encapsulation:</strong> <code>public</code> no longer means "visible to the world"; only exported packages are. The JDK uses this to hide its internals (<code>sun.misc</code>, <code>jdk.internal</code>), which is why old code that used them needs <code>--add-opens</code>.</li>
+<li><strong>Smaller runtimes:</strong> <code>jlink</code> builds a custom JRE with only the modules you need.</li>
+</ol>
+<div class="code" data-lang="bash" data-mode=""><div class="code-head"><span class="code-label">Shell</span><span class="code-actions"></span></div><pre><code><span class="ln">javac<span class="w"> </span>-d<span class="w"> </span>out<span class="w"> </span>--module-source-path<span class="w"> </span>src<span class="w"> </span><span class="k">$(</span>find<span class="w"> </span>src<span class="w"> </span>-name<span class="w"> </span><span class="s1">'*.java'</span><span class="k">)</span>
+</span><span class="ln">java<span class="w"> </span>--module-path<span class="w"> </span>out<span class="w"> </span>--module<span class="w"> </span>org.example.shop/org.example.shop.App
+</span><span class="ln">java<span class="w"> </span>--list-modules<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5<span class="w">               </span><span class="c1"># the JDK itself is ~70 modules</span>
+</span><span class="ln">jdeps<span class="w"> </span>--module-path<span class="w"> </span>out<span class="w"> </span>-s<span class="w"> </span>out/org.example.shop<span class="w">   </span><span class="c1"># who depends on whom</span>
+</span></code></pre><textarea class="raw" hidden>javac -d out --module-source-path src $(find src -name &#x27;*.java&#x27;)
+java --module-path out --module org.example.shop/org.example.shop.App
+java --list-modules | head -5               # the JDK itself is ~70 modules
+jdeps --module-path out -s out/org.example.shop   # who depends on whom</textarea></div>
+<p>Code on the classpath runs in the <strong>unnamed module</strong>, which reads every module but can only access exported packages. Libraries can be used as <strong>automatic modules</strong> (a plain JAR on the module path becomes a module named after its file or manifest). Many applications still use the classpath; libraries increasingly ship <code>module-info</code>.</p>
+<div class="quiz" data-qid="15-packages-modules-and-builds-q3" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Module <code>a</code> has <code>exports a.api;</code> and also contains a <code>public class a.internal.Engine</code>. Module <code>b</code> has <code>requires a;</code>. Which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="15-packages-modules-and-builds-q3"><span class="opt-text">Code in <code>b</code> can use public types in <code>a.api</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="15-packages-modules-and-builds-q3"><span class="opt-text">Code in <code>b</code> can use <code>a.internal.Engine</code> because it is <code>public</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-packages-modules-and-builds-q3"><span class="opt-text">Starting the application without module <code>a</code> fails at launch</span></label><label class="opt" data-correct="0"><input type="checkbox" name="15-packages-modules-and-builds-q3"><span class="opt-text">Code in <code>b</code> can use everything <code>a</code> requires, automatically</span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-packages-modules-and-builds-q3"><span class="opt-text"><code>a</code> can expose <code>a.internal</code> to <code>b</code> alone with <code>exports a.internal to b;</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Readability is not transitive unless <code>a</code> declares <code>requires transitive</code>.</p></div></div>
+<h2 id="15-4-services-with-serviceloader"><a class="anchor" href="#15-4-services-with-serviceloader">#</a>15.4 Services with ServiceLoader</h2>
+<p>Services let a module discover implementations of an interface <strong>without knowing their classes</strong>: plugins, codecs, payment providers. In the module system they are declared with <code>uses</code> and <code>provides</code>; on the classpath, with a file <code>META-INF/services/&lt;interface name&gt;</code> listing implementation classes. The single-file version below registers implementations by hand to show the pattern.</p>
+<div class="code runnable" data-lang="java" data-mode=""><div class="code-head"><span class="code-label">Java</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Optional</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.TreeMap</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">interface</span> <span class="nc">Codec</span><span class="w"> </span><span class="p">{</span><span class="w">                                    </span><span class="c1">// the service interface (an SPI)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">name</span><span class="p">();</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">);</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Rot13</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Codec</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">name</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"rot13"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">StringBuilder</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringBuilder</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">toCharArray</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">b</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="n">Character</span><span class="p">.</span><span class="na">isLetter</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="p">)</span><span class="w"> </span><span class="p">((</span><span class="n">Character</span><span class="p">.</span><span class="na">isUpperCase</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sc">'A'</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="sc">'a'</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">Character</span><span class="p">.</span><span class="na">toLowerCase</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="sc">'a'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">13</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">26</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Reverse</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Codec</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">name</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"reverse"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringBuilder</span><span class="p">(</span><span class="n">s</span><span class="p">).</span><span class="na">reverse</span><span class="p">().</span><span class="na">toString</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Registry</span><span class="w"> </span><span class="p">{</span><span class="w">                               </span><span class="c1">// what ServiceLoader does for you, in miniature</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Codec</span><span class="o">&gt;</span><span class="w"> </span><span class="n">byName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">Registry</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Codec</span><span class="o">&gt;</span><span class="w"> </span><span class="n">discovered</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">discovered</span><span class="p">.</span><span class="na">forEach</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">byName</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">name</span><span class="p">(),</span><span class="w"> </span><span class="n">c</span><span class="p">));</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">Codec</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Optional</span><span class="p">.</span><span class="na">ofNullable</span><span class="p">(</span><span class="n">byName</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">name</span><span class="p">));</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">java</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">names</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">byName</span><span class="p">.</span><span class="na">keySet</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="c1">// In a modular application:  ServiceLoader.load(Codec.class).stream().map(ServiceLoader.Provider::get).toList()</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Registry</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Registry</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Rot13</span><span class="p">(),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Reverse</span><span class="p">()));</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"available codecs: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">names</span><span class="p">());</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"rot13"</span><span class="p">,</span><span class="w"> </span><span class="s">"reverse"</span><span class="p">,</span><span class="w"> </span><span class="s">"base64"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">n</span><span class="p">).</span><span class="na">map</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">encode</span><span class="p">(</span><span class="s">"Hello, Modules"</span><span class="p">)).</span><span class="na">orElse</span><span class="p">(</span><span class="s">"(no provider)"</span><span class="p">));</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.TreeMap;
+
+interface Codec {                                    // the service interface (an SPI)
+    String name();
+
+    String encode(String s);
+}
+
+final class Rot13 implements Codec {
+    public String name() { return &quot;rot13&quot;; }
+
+    public String encode(String s) {
+        StringBuilder b = new StringBuilder();
+        for (char c : s.toCharArray()) {
+            b.append(Character.isLetter(c) ? (char) ((Character.isUpperCase(c) ? &#x27;A&#x27; : &#x27;a&#x27;) + (Character.toLowerCase(c) - &#x27;a&#x27; + 13) % 26) : c);
+        }
+        return b.toString();
+    }
+}
+
+final class Reverse implements Codec {
+    public String name() { return &quot;reverse&quot;; }
+
+    public String encode(String s) { return new StringBuilder(s).reverse().toString(); }
+}
+
+final class Registry {                               // what ServiceLoader does for you, in miniature
+    private final Map&lt;String, Codec&gt; byName = new TreeMap&lt;&gt;();
+
+    Registry(List&lt;Codec&gt; discovered) {
+        discovered.forEach(c -&gt; byName.put(c.name(), c));
+    }
+
+    Optional&lt;Codec&gt; find(String name) {
+        return Optional.ofNullable(byName.get(name));
+    }
+
+    java.util.Set&lt;String&gt; names() {
+        return byName.keySet();
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        // In a modular application:  ServiceLoader.load(Codec.class).stream().map(ServiceLoader.Provider::get).toList()
+        Registry r = new Registry(List.of(new Rot13(), new Reverse()));
+        System.out.println(&quot;available codecs: &quot; + r.names());
+        for (String n : List.of(&quot;rot13&quot;, &quot;reverse&quot;, &quot;base64&quot;)) {
+            System.out.println(n + &quot;: &quot; + r.find(n).map(c -&gt; c.encode(&quot;Hello, Modules&quot;)).orElse(&quot;(no provider)&quot;));
+        }
+    }
+}</textarea></div>
+<p>The JDK itself uses services everywhere: JDBC drivers, charsets, file-system providers, <code>java.net.http</code> handlers.</p>
+<h2 id="15-5-build-tools-maven-and-gradle"><a class="anchor" href="#15-5-build-tools-maven-and-gradle">#</a>15.5 Build tools: Maven and Gradle</h2>
+<p>A <strong>build tool</strong> downloads dependencies (and <em>their</em> dependencies) from a repository such as <strong>Maven Central</strong>, compiles, runs tests, packages and publishes, the same way on every machine. Both major tools use the same <strong>standard layout</strong>:</p>
+<div class="code" data-lang="text" data-mode=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">my-app/
+</span><span class="ln">├── pom.xml  (Maven)  or  build.gradle.kts + settings.gradle.kts  (Gradle)
+</span><span class="ln">└── src/
+</span><span class="ln">    ├── main/java/…          production code
+</span><span class="ln">    ├── main/resources/…     configuration, templates (copied into the JAR)
+</span><span class="ln">    ├── test/java/…          tests (Module 16)
+</span><span class="ln">    └── test/resources/…
+</span></code></pre><textarea class="raw" hidden>my-app/
+├── pom.xml  (Maven)  or  build.gradle.kts + settings.gradle.kts  (Gradle)
+└── src/
+    ├── main/java/…          production code
+    ├── main/resources/…     configuration, templates (copied into the JAR)
+    ├── test/java/…          tests (Module 16)
+    └── test/resources/…</textarea></div>
+<div class="code" data-lang="xml" data-mode=""><div class="code-head"><span class="code-label">XML</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="cm">&lt;!-- pom.xml (Maven): declarative XML --&gt;</span>
+</span><span class="ln"><span class="nt">&lt;project</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">"http://maven.apache.org/POM/4.0.0"</span><span class="nt">&gt;</span>
+</span><span class="ln"><span class="w">  </span><span class="nt">&lt;modelVersion&gt;</span>4.0.0<span class="nt">&lt;/modelVersion&gt;</span>
+</span><span class="ln"><span class="w">  </span><span class="nt">&lt;groupId&gt;</span>org.example<span class="nt">&lt;/groupId&gt;</span>
+</span><span class="ln"><span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>shop<span class="nt">&lt;/artifactId&gt;</span>
+</span><span class="ln"><span class="w">  </span><span class="nt">&lt;version&gt;</span>1.4.2<span class="nt">&lt;/version&gt;</span>
+</span><span class="ln"><span class="w">  </span><span class="nt">&lt;properties&gt;</span>
+</span><span class="ln"><span class="w">    </span><span class="nt">&lt;maven.compiler.release&gt;</span>25<span class="nt">&lt;/maven.compiler.release&gt;</span>
+</span><span class="ln"><span class="w">    </span><span class="nt">&lt;project.build.sourceEncoding&gt;</span>UTF-8<span class="nt">&lt;/project.build.sourceEncoding&gt;</span>
+</span><span class="ln"><span class="w">  </span><span class="nt">&lt;/properties&gt;</span>
+</span><span class="ln"><span class="w">  </span><span class="nt">&lt;dependencies&gt;</span>
+</span><span class="ln"><span class="w">    </span><span class="nt">&lt;dependency&gt;</span>
+</span><span class="ln"><span class="w">      </span><span class="nt">&lt;groupId&gt;</span>com.google.code.gson<span class="nt">&lt;/groupId&gt;</span>
+</span><span class="ln"><span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>gson<span class="nt">&lt;/artifactId&gt;</span>
+</span><span class="ln"><span class="w">      </span><span class="nt">&lt;version&gt;</span>2.11.0<span class="nt">&lt;/version&gt;</span>
+</span><span class="ln"><span class="w">    </span><span class="nt">&lt;/dependency&gt;</span>
+</span><span class="ln"><span class="w">    </span><span class="nt">&lt;dependency&gt;</span>
+</span><span class="ln"><span class="w">      </span><span class="nt">&lt;groupId&gt;</span>org.junit.jupiter<span class="nt">&lt;/groupId&gt;</span>
+</span><span class="ln"><span class="w">      </span><span class="nt">&lt;artifactId&gt;</span>junit-jupiter<span class="nt">&lt;/artifactId&gt;</span>
+</span><span class="ln"><span class="w">      </span><span class="nt">&lt;version&gt;</span>5.11.3<span class="nt">&lt;/version&gt;</span>
+</span><span class="ln"><span class="w">      </span><span class="nt">&lt;scope&gt;</span>test<span class="nt">&lt;/scope&gt;</span><span class="w">                </span><span class="cm">&lt;!-- only on the test classpath --&gt;</span>
+</span><span class="ln"><span class="w">    </span><span class="nt">&lt;/dependency&gt;</span>
+</span><span class="ln"><span class="w">  </span><span class="nt">&lt;/dependencies&gt;</span>
+</span><span class="ln"><span class="nt">&lt;/project&gt;</span>
+</span></code></pre><textarea class="raw" hidden>&lt;!-- pom.xml (Maven): declarative XML --&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;groupId&gt;org.example&lt;/groupId&gt;
+  &lt;artifactId&gt;shop&lt;/artifactId&gt;
+  &lt;version&gt;1.4.2&lt;/version&gt;
+  &lt;properties&gt;
+    &lt;maven.compiler.release&gt;25&lt;/maven.compiler.release&gt;
+    &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+  &lt;/properties&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;com.google.code.gson&lt;/groupId&gt;
+      &lt;artifactId&gt;gson&lt;/artifactId&gt;
+      &lt;version&gt;2.11.0&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+      &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+      &lt;version&gt;5.11.3&lt;/version&gt;
+      &lt;scope&gt;test&lt;/scope&gt;                &lt;!-- only on the test classpath --&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/project&gt;</textarea></div>
+<div class="code" data-lang="kotlin" data-mode=""><div class="code-head"><span class="code-label">kotlin</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1">// build.gradle.kts (Gradle): a Kotlin script</span>
+</span><span class="ln"><span class="n">plugins</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="n">application</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">java</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="n">toolchain</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">languageVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JavaLanguageVersion</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="m">25</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">repositories</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mavenCentral</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"com.google.code.gson:gson:2.11.0"</span><span class="p">)</span>
+</span><span class="ln"><span class="w">    </span><span class="n">testImplementation</span><span class="p">(</span><span class="s">"org.junit.jupiter:junit-jupiter:5.11.3"</span><span class="p">)</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">application</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mainClass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"org.example.shop.App"</span><span class="w"> </span><span class="p">}</span>
+</span><span class="ln"><span class="n">tasks</span><span class="p">.</span><span class="na">test</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">useJUnitPlatform</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>// build.gradle.kts (Gradle): a Kotlin script
+plugins {
+    application
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    implementation(&quot;com.google.code.gson:gson:2.11.0&quot;)
+    testImplementation(&quot;org.junit.jupiter:junit-jupiter:5.11.3&quot;)
+}
+
+application { mainClass = &quot;org.example.shop.App&quot; }
+tasks.test { useJUnitPlatform() }</textarea></div>
+<div class="code" data-lang="bash" data-mode=""><div class="code-head"><span class="code-label">Shell</span><span class="code-actions"></span></div><pre><code><span class="ln">mvn<span class="w"> </span>package<span class="w">            </span><span class="c1"># validate → compile → test → package (target/shop-1.4.2.jar)</span>
+</span><span class="ln">mvn<span class="w"> </span>dependency:tree<span class="w">    </span><span class="c1"># who brought in which library</span>
+</span><span class="ln">./gradlew<span class="w"> </span>build<span class="w">        </span><span class="c1"># compile, test and assemble</span>
+</span><span class="ln">./gradlew<span class="w"> </span>run
+</span><span class="ln">./gradlew<span class="w"> </span>dependencies<span class="w"> </span>--configuration<span class="w"> </span>runtimeClasspath
+</span></code></pre><textarea class="raw" hidden>mvn package            # validate → compile → test → package (target/shop-1.4.2.jar)
+mvn dependency:tree    # who brought in which library
+./gradlew build        # compile, test and assemble
+./gradlew run
+./gradlew dependencies --configuration runtimeClasspath</textarea></div>
+<ul>
+<li><strong>Coordinates</strong> <code>groupId:artifactId:version</code> identify every library.</li>
+<li><strong>Scopes/configurations</strong>: <code>compile</code>/<code>implementation</code> (needed to compile and run), <code>runtime</code>/<code>runtimeOnly</code> (e.g. a JDBC driver), <code>test</code>/<code>testImplementation</code>, <code>provided</code>/<code>compileOnly</code>.</li>
+<li><strong>Transitive dependencies</strong> are resolved automatically. When two libraries need different versions of the same third library, the tool picks one: Maven chooses the <em>nearest</em> declaration in the tree, Gradle the <em>highest</em> version. Inspect the tree when you see <code>NoSuchMethodError</code> at run time: it usually means a different version was picked than the one a library was compiled against.</li>
+<li>Use the <strong>Maven Wrapper</strong> (<code>mvnw</code>) or <strong>Gradle Wrapper</strong> (<code>gradlew</code>) so everyone builds with the same tool version.</li>
+</ul>
+<div class="exercise" data-eid="15-packages-modules-and-builds-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Resolving version conflicts</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>A dependency tree is flattened into a list of coordinates <code>"group:artifact:version"</code> with numeric versions such as <code>"1.10.2"</code>, in the order a breadth-first walk of the tree meets them (nearest first). Write in class <code>Resolve</code>:</p>
+<ul>
+<li><code>static Map&lt;String, String&gt; highestWins(List&lt;String&gt; coords)</code>: Gradle's strategy, the highest version of each <code>group:artifact</code>;</li>
+<li><code>static Map&lt;String, String&gt; nearestWins(List&lt;String&gt; coords)</code>: Maven's strategy, the first version met for each.</li>
+</ul>
+<p>Both return a <code>TreeMap</code> from <code>group:artifact</code> to the chosen version. Compare versions numerically, part by part (<code>1.10</code> &gt; <code>1.9</code>); a missing part counts as 0.</p></div><textarea class="ex-starter" hidden>import java.util.List;
+import java.util.Map;
+
+class Resolve {
+    static Map&lt;String, String&gt; highestWins(List&lt;String&gt; coords) {
+        return Map.of();
+    }
+
+    static Map&lt;String, String&gt; nearestWins(List&lt;String&gt; coords) {
+        return Map.of();
+    }
+}</textarea><textarea class="ex-tests" hidden>import java.util.List;
+
+class Main {
+    static final List&lt;String&gt; TREE = List.of(
+            &quot;org.example:shop:1.4.2&quot;, &quot;com.google.code.gson:gson:2.9.0&quot;,
+            &quot;org.slf4j:slf4j-api:1.7.36&quot;, &quot;com.google.code.gson:gson:2.11.0&quot;, &quot;org.slf4j:slf4j-api:2.0.16&quot;);
+
+    public static void main(String[] args) {
+        Check.eq(&quot;highestWins&quot;, () -&gt; Resolve.highestWins(TREE).toString(),
+                &quot;{com.google.code.gson:gson=2.11.0, org.example:shop=1.4.2, org.slf4j:slf4j-api=2.0.16}&quot;);
+        Check.eq(&quot;nearestWins&quot;, () -&gt; Resolve.nearestWins(TREE).toString(),
+                &quot;{com.google.code.gson:gson=2.9.0, org.example:shop=1.4.2, org.slf4j:slf4j-api=1.7.36}&quot;);
+        Check.eq(&quot;1.10 beats 1.9&quot;, () -&gt; Resolve.highestWins(List.of(&quot;a:b:1.9&quot;, &quot;a:b:1.10&quot;)).get(&quot;a:b&quot;), &quot;1.10&quot;);
+        Check.eq(&quot;missing parts count as 0&quot;, () -&gt; Resolve.highestWins(List.of(&quot;a:b:2&quot;, &quot;a:b:2.0.1&quot;)).get(&quot;a:b&quot;), &quot;2.0.1&quot;);
+        Check.done();
+    }
+}</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled and run with javac/java (JDK 25) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 checks your code must pass</summary><div class="answer-body"><ul><li><code>highestWins</code></li><li><code>nearestWins</code></li><li><code>1.10 beats 1.9</code></li><li><code>missing parts count as 0</code></li></ul><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">TREE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+</span><span class="ln"><span class="w">            </span><span class="s">"org.example:shop:1.4.2"</span><span class="p">,</span><span class="w"> </span><span class="s">"com.google.code.gson:gson:2.9.0"</span><span class="p">,</span>
+</span><span class="ln"><span class="w">            </span><span class="s">"org.slf4j:slf4j-api:1.7.36"</span><span class="p">,</span><span class="w"> </span><span class="s">"com.google.code.gson:gson:2.11.0"</span><span class="p">,</span><span class="w"> </span><span class="s">"org.slf4j:slf4j-api:2.0.16"</span><span class="p">);</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"highestWins"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Resolve</span><span class="p">.</span><span class="na">highestWins</span><span class="p">(</span><span class="n">TREE</span><span class="p">).</span><span class="na">toString</span><span class="p">(),</span>
+</span><span class="ln"><span class="w">                </span><span class="s">"{com.google.code.gson:gson=2.11.0, org.example:shop=1.4.2, org.slf4j:slf4j-api=2.0.16}"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"nearestWins"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Resolve</span><span class="p">.</span><span class="na">nearestWins</span><span class="p">(</span><span class="n">TREE</span><span class="p">).</span><span class="na">toString</span><span class="p">(),</span>
+</span><span class="ln"><span class="w">                </span><span class="s">"{com.google.code.gson:gson=2.9.0, org.example:shop=1.4.2, org.slf4j:slf4j-api=1.7.36}"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"1.10 beats 1.9"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Resolve</span><span class="p">.</span><span class="na">highestWins</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"a:b:1.9"</span><span class="p">,</span><span class="w"> </span><span class="s">"a:b:1.10"</span><span class="p">)).</span><span class="na">get</span><span class="p">(</span><span class="s">"a:b"</span><span class="p">),</span><span class="w"> </span><span class="s">"1.10"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"missing parts count as 0"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Resolve</span><span class="p">.</span><span class="na">highestWins</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"a:b:2"</span><span class="p">,</span><span class="w"> </span><span class="s">"a:b:2.0.1"</span><span class="p">)).</span><span class="na">get</span><span class="p">(</span><span class="s">"a:b"</span><span class="p">),</span><span class="w"> </span><span class="s">"2.0.1"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">done</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>import java.util.List;
+
+class Main {
+    static final List&lt;String&gt; TREE = List.of(
+            &quot;org.example:shop:1.4.2&quot;, &quot;com.google.code.gson:gson:2.9.0&quot;,
+            &quot;org.slf4j:slf4j-api:1.7.36&quot;, &quot;com.google.code.gson:gson:2.11.0&quot;, &quot;org.slf4j:slf4j-api:2.0.16&quot;);
+
+    public static void main(String[] args) {
+        Check.eq(&quot;highestWins&quot;, () -&gt; Resolve.highestWins(TREE).toString(),
+                &quot;{com.google.code.gson:gson=2.11.0, org.example:shop=1.4.2, org.slf4j:slf4j-api=2.0.16}&quot;);
+        Check.eq(&quot;nearestWins&quot;, () -&gt; Resolve.nearestWins(TREE).toString(),
+                &quot;{com.google.code.gson:gson=2.9.0, org.example:shop=1.4.2, org.slf4j:slf4j-api=1.7.36}&quot;);
+        Check.eq(&quot;1.10 beats 1.9&quot;, () -&gt; Resolve.highestWins(List.of(&quot;a:b:1.9&quot;, &quot;a:b:1.10&quot;)).get(&quot;a:b&quot;), &quot;1.10&quot;);
+        Check.eq(&quot;missing parts count as 0&quot;, () -&gt; Resolve.highestWins(List.of(&quot;a:b:2&quot;, &quot;a:b:2.0.1&quot;)).get(&quot;a:b&quot;), &quot;2.0.1&quot;);
+        Check.done();
+    }
+}</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.TreeMap</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">class</span> <span class="nc">Resolve</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">compareVersions</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">"\\."</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">"\\."</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">max</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="na">length</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">.</span><span class="na">length</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">x</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">y</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">y</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">compare</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">highestWins</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">coords</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">coords</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">cut</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">lastIndexOf</span><span class="p">(</span><span class="sc">':'</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">merge</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">cut</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="n">cut</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">old</span><span class="p">,</span><span class="w"> </span><span class="n">neu</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">compareVersions</span><span class="p">(</span><span class="n">neu</span><span class="p">,</span><span class="w"> </span><span class="n">old</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">neu</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">old</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">nearestWins</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">coords</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">coords</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">cut</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">lastIndexOf</span><span class="p">(</span><span class="sc">':'</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">putIfAbsent</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">cut</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="n">cut</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+class Resolve {
+    static int compareVersions(String a, String b) {
+        String[] x = a.split(&quot;\\.&quot;), y = b.split(&quot;\\.&quot;);
+        for (int i = 0; i &lt; Math.max(x.length, y.length); i++) {
+            int p = i &lt; x.length ? Integer.parseInt(x[i]) : 0;
+            int q = i &lt; y.length ? Integer.parseInt(y[i]) : 0;
+            if (p != q) {
+                return Integer.compare(p, q);
+            }
+        }
+        return 0;
+    }
+
+    static Map&lt;String, String&gt; highestWins(List&lt;String&gt; coords) {
+        Map&lt;String, String&gt; out = new TreeMap&lt;&gt;();
+        for (String c : coords) {
+            int cut = c.lastIndexOf(&#x27;:&#x27;);
+            out.merge(c.substring(0, cut), c.substring(cut + 1), (old, neu) -&gt; compareVersions(neu, old) &gt; 0 ? neu : old);
+        }
+        return out;
+    }
+
+    static Map&lt;String, String&gt; nearestWins(List&lt;String&gt; coords) {
+        Map&lt;String, String&gt; out = new TreeMap&lt;&gt;();
+        for (String c : coords) {
+            int cut = c.lastIndexOf(&#x27;:&#x27;);
+            out.putIfAbsent(c.substring(0, cut), c.substring(cut + 1));
+        }
+        return out;
+    }
+}</textarea></div><p><strong>Line by line.</strong> <code>lastIndexOf(':')</code> separates the version from <code>group:artifact</code>, which itself contains a colon. <code>highestWins</code> uses <code>Map.merge</code> with a function that keeps the larger of the old and new versions; <code>nearestWins</code> uses <code>putIfAbsent</code>, so the first version met stays. Versions are compared numerically part by part, since as strings <code>"1.10" &lt; "1.9"</code>. The test data shows why the strategies matter: with Maven's rule this project would run on <code>slf4j-api</code> 1.7 while some library expects 2.0, a classic source of <code>NoSuchMethodError</code>.</p></div></details></div>
+<h2 id="15-6-semantic-versioning"><a class="anchor" href="#15-6-semantic-versioning">#</a>15.6 Semantic versioning</h2>
+<p>Most libraries follow <strong>semantic versioning</strong>, <code>MAJOR.MINOR.PATCH</code>: increment PATCH for compatible bug fixes, MINOR for compatible new features, MAJOR for incompatible changes. Pre-release versions such as <code>2.0.0-rc.1</code> sort <em>before</em> <code>2.0.0</code>.</p>
+<div class="exercise" data-eid="15-packages-modules-and-builds-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Comparing semantic versions</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>record Version(int major, int minor, int patch, String pre) implements Comparable&lt;Version&gt;</code> with a static <code>parse(String s)</code> accepting <code>"1.4.2"</code> or <code>"2.0.0-rc.1"</code> (throw <code>IllegalArgumentException</code> for anything else; <code>pre</code> is <code>""</code> if absent), a <code>compareTo</code> that orders by major, minor, patch, and puts a pre-release before the release (compare two pre-release strings lexicographically), <code>toString</code> that reproduces the input format, and <code>boolean isCompatibleWith(Version required)</code>: same major version and not older than <code>required</code>.</p></div><textarea class="ex-starter" hidden>record Version(int major, int minor, int patch, String pre) implements Comparable&lt;Version&gt; {
+    static Version parse(String s) {
+        return new Version(0, 0, 0, &quot;&quot;);
+    }
+
+    @Override
+    public int compareTo(Version o) {
+        return 0;
+    }
+
+    boolean isCompatibleWith(Version required) {
+        return false;
+    }
+}</textarea><textarea class="ex-tests" hidden>import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;parse and print&quot;, () -&gt; Version.parse(&quot;2.0.0-rc.1&quot;).toString(), &quot;2.0.0-rc.1&quot;);
+        Check.eq(&quot;parse release&quot;, () -&gt; Version.parse(&quot; 1.10.3 &quot;), new Version(1, 10, 3, &quot;&quot;));
+        Check.throwsEx(&quot;reject 1.2&quot;, IllegalArgumentException.class, () -&gt; Version.parse(&quot;1.2&quot;));
+        Check.eq(&quot;sorting&quot;, () -&gt; {
+            List&lt;Version&gt; vs = new ArrayList&lt;&gt;();
+            for (String s : List.of(&quot;1.10.0&quot;, &quot;1.2.0&quot;, &quot;2.0.0&quot;, &quot;2.0.0-rc.1&quot;, &quot;1.2.10&quot;, &quot;2.0.0-beta&quot;)) vs.add(Version.parse(s));
+            Collections.sort(vs);
+            return vs.toString();
+        }, &quot;[1.2.0, 1.2.10, 1.10.0, 2.0.0-beta, 2.0.0-rc.1, 2.0.0]&quot;);
+        Check.ok(&quot;1.5.0 satisfies 1.4.2&quot;, () -&gt; Version.parse(&quot;1.5.0&quot;).isCompatibleWith(Version.parse(&quot;1.4.2&quot;)));
+        Check.ok(&quot;2.0.0 does not satisfy 1.4.2&quot;, () -&gt; !Version.parse(&quot;2.0.0&quot;).isCompatibleWith(Version.parse(&quot;1.4.2&quot;)));
+        Check.ok(&quot;1.4.1 does not satisfy 1.4.2&quot;, () -&gt; !Version.parse(&quot;1.4.1&quot;).isCompatibleWith(Version.parse(&quot;1.4.2&quot;)));
+        Check.done();
+    }
+}</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · compiled and run with javac/java (JDK 25) on Compiler Explorer · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 7 checks your code must pass</summary><div class="answer-body"><ul><li><code>parse and print</code></li><li><code>parse release</code></li><li><code>reject 1.2</code></li><li><code>sorting</code></li><li><code>1.5.0 satisfies 1.4.2</code></li><li><code>2.0.0 does not satisfy 1.4.2</code></li><li><code>1.4.1 does not satisfy 1.4.2</code></li></ul><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Collections</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"parse and print"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"2.0.0-rc.1"</span><span class="p">).</span><span class="na">toString</span><span class="p">(),</span><span class="w"> </span><span class="s">"2.0.0-rc.1"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"parse release"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">" 1.10.3 "</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Version</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">));</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">throwsEx</span><span class="p">(</span><span class="s">"reject 1.2"</span><span class="p">,</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">.</span><span class="na">class</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"1.2"</span><span class="p">));</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">eq</span><span class="p">(</span><span class="s">"sorting"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Version</span><span class="o">&gt;</span><span class="w"> </span><span class="n">vs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"1.10.0"</span><span class="p">,</span><span class="w"> </span><span class="s">"1.2.0"</span><span class="p">,</span><span class="w"> </span><span class="s">"2.0.0"</span><span class="p">,</span><span class="w"> </span><span class="s">"2.0.0-rc.1"</span><span class="p">,</span><span class="w"> </span><span class="s">"1.2.10"</span><span class="p">,</span><span class="w"> </span><span class="s">"2.0.0-beta"</span><span class="p">))</span><span class="w"> </span><span class="n">vs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="n">s</span><span class="p">));</span>
+</span><span class="ln"><span class="w">            </span><span class="n">Collections</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="n">vs</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">vs</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="p">},</span><span class="w"> </span><span class="s">"[1.2.0, 1.2.10, 1.10.0, 2.0.0-beta, 2.0.0-rc.1, 2.0.0]"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">ok</span><span class="p">(</span><span class="s">"1.5.0 satisfies 1.4.2"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"1.5.0"</span><span class="p">).</span><span class="na">isCompatibleWith</span><span class="p">(</span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"1.4.2"</span><span class="p">)));</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">ok</span><span class="p">(</span><span class="s">"2.0.0 does not satisfy 1.4.2"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">!</span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"2.0.0"</span><span class="p">).</span><span class="na">isCompatibleWith</span><span class="p">(</span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"1.4.2"</span><span class="p">)));</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">ok</span><span class="p">(</span><span class="s">"1.4.1 does not satisfy 1.4.2"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">!</span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"1.4.1"</span><span class="p">).</span><span class="na">isCompatibleWith</span><span class="p">(</span><span class="n">Version</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"1.4.2"</span><span class="p">)));</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Check</span><span class="p">.</span><span class="na">done</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+class Main {
+    public static void main(String[] args) {
+        Check.eq(&quot;parse and print&quot;, () -&gt; Version.parse(&quot;2.0.0-rc.1&quot;).toString(), &quot;2.0.0-rc.1&quot;);
+        Check.eq(&quot;parse release&quot;, () -&gt; Version.parse(&quot; 1.10.3 &quot;), new Version(1, 10, 3, &quot;&quot;));
+        Check.throwsEx(&quot;reject 1.2&quot;, IllegalArgumentException.class, () -&gt; Version.parse(&quot;1.2&quot;));
+        Check.eq(&quot;sorting&quot;, () -&gt; {
+            List&lt;Version&gt; vs = new ArrayList&lt;&gt;();
+            for (String s : List.of(&quot;1.10.0&quot;, &quot;1.2.0&quot;, &quot;2.0.0&quot;, &quot;2.0.0-rc.1&quot;, &quot;1.2.10&quot;, &quot;2.0.0-beta&quot;)) vs.add(Version.parse(s));
+            Collections.sort(vs);
+            return vs.toString();
+        }, &quot;[1.2.0, 1.2.10, 1.10.0, 2.0.0-beta, 2.0.0-rc.1, 2.0.0]&quot;);
+        Check.ok(&quot;1.5.0 satisfies 1.4.2&quot;, () -&gt; Version.parse(&quot;1.5.0&quot;).isCompatibleWith(Version.parse(&quot;1.4.2&quot;)));
+        Check.ok(&quot;2.0.0 does not satisfy 1.4.2&quot;, () -&gt; !Version.parse(&quot;2.0.0&quot;).isCompatibleWith(Version.parse(&quot;1.4.2&quot;)));
+        Check.ok(&quot;1.4.1 does not satisfy 1.4.2&quot;, () -&gt; !Version.parse(&quot;1.4.1&quot;).isCompatibleWith(Version.parse(&quot;1.4.2&quot;)));
+        Check.done();
+    }
+}</textarea></div></div></details><details class="answer"><summary>Solution with line-by-line explanation (try first!)</summary><div class="answer-body"><div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.regex.Matcher</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.regex.Pattern</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">record</span> <span class="nc">Version</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">patch</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">pre</span><span class="p">)</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Comparable</span><span class="o">&lt;</span><span class="n">Version</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Pattern</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pattern</span><span class="p">.</span><span class="na">compile</span><span class="p">(</span><span class="s">"(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.]+))?"</span><span class="p">);</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">Version</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Matcher</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P</span><span class="p">.</span><span class="na">matcher</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">strip</span><span class="p">());</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">m</span><span class="p">.</span><span class="na">matches</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"not a semantic version: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Version</span><span class="p">(</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span>
+</span><span class="ln"><span class="w">                </span><span class="n">m</span><span class="p">.</span><span class="na">group</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">group</span><span class="p">(</span><span class="mi">4</span><span class="p">));</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="nd">@Override</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">compareTo</span><span class="p">(</span><span class="n">Version</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">compare</span><span class="p">(</span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="na">major</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">compare</span><span class="p">(</span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="na">minor</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">compare</span><span class="p">(</span><span class="n">patch</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="na">patch</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">pre</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="na">pre</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pre</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                          </span><span class="c1">// release &gt; pre-release</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="na">pre</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pre</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="na">pre</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">isCompatibleWith</span><span class="p">(</span><span class="n">Version</span><span class="w"> </span><span class="n">required</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">major</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">required</span><span class="p">.</span><span class="na">major</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">compareTo</span><span class="p">(</span><span class="n">required</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="nd">@Override</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">major</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">minor</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">patch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">pre</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">"-"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pre</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+record Version(int major, int minor, int patch, String pre) implements Comparable&lt;Version&gt; {
+    private static final Pattern P = Pattern.compile(&quot;(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.]+))?&quot;);
+
+    static Version parse(String s) {
+        Matcher m = P.matcher(s.strip());
+        if (!m.matches()) {
+            throw new IllegalArgumentException(&quot;not a semantic version: &quot; + s);
+        }
+        return new Version(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), Integer.parseInt(m.group(3)),
+                m.group(4) == null ? &quot;&quot; : m.group(4));
+    }
+
+    @Override
+    public int compareTo(Version o) {
+        int c = Integer.compare(major, o.major);
+        if (c == 0) {
+            c = Integer.compare(minor, o.minor);
+        }
+        if (c == 0) {
+            c = Integer.compare(patch, o.patch);
+        }
+        if (c == 0 &amp;&amp; !pre.equals(o.pre)) {
+            if (pre.isEmpty()) {
+                c = 1;                          // release &gt; pre-release
+            } else if (o.pre.isEmpty()) {
+                c = -1;
+            } else {
+                c = pre.compareTo(o.pre);
+            }
+        }
+        return c;
+    }
+
+    boolean isCompatibleWith(Version required) {
+        return major == required.major &amp;&amp; compareTo(required) &gt;= 0;
+    }
+
+    @Override
+    public String toString() {
+        return major + &quot;.&quot; + minor + &quot;.&quot; + patch + (pre.isEmpty() ? &quot;&quot; : &quot;-&quot; + pre);
+    }
+}</textarea></div><p><strong>Line by line.</strong> The regular expression captures the three numbers and an optional pre-release tag after a hyphen; <code>matches()</code> rejects anything that isn't the whole pattern. <code>compareTo</code> compares numerically field by field (so <code>1.10.0 &gt; 1.2.0</code>, which plain string comparison gets wrong), and only when all three numbers tie does the pre-release tag matter: no tag beats any tag. The record's generated <code>equals</code> agrees with <code>compareTo</code>, since both use all four components. Compatibility follows semver: a newer version within the same major version may be substituted.</p></div></details></div>
+<h2 id="15-7-documentation-and-distribution"><a class="anchor" href="#15-7-documentation-and-distribution">#</a>15.7 Documentation and distribution</h2>
+<p><strong>Javadoc</strong> comments (<code>/** … */</code>) before public types and members become HTML documentation with <code>javadoc</code> (or <code>mvn javadoc:javadoc</code>). Describe what the method does, each parameter, the return value and the exceptions; since Java 18, <code>{@snippet}</code> embeds checked code examples.</p>
+<div class="code" data-lang="java" data-mode="norun"><div class="code-head"><span class="code-label">Java · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="cm">/**</span>
+</span><span class="ln"><span class="cm"> * Returns the price of an order including tax, rounded to cents.</span>
+</span><span class="ln"><span class="cm"> *</span>
+</span><span class="ln"><span class="cm"> * @param order the order to price; must not be {@code null}</span>
+</span><span class="ln"><span class="cm"> * @return the total, never negative</span>
+</span><span class="ln"><span class="cm"> * @throws IllegalArgumentException if the order contains an unknown product</span>
+</span><span class="ln"><span class="cm"> * @see TaxRules</span>
+</span><span class="ln"><span class="cm"> * @since 1.4</span>
+</span><span class="ln"><span class="cm"> */</span>
+</span><span class="ln"><span class="kd">public</span><span class="w"> </span><span class="n">BigDecimal</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">Order</span><span class="w"> </span><span class="n">order</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>/**
+ * Returns the price of an order including tax, rounded to cents.
+ *
+ * @param order the order to price; must not be {@code null}
+ * @return the total, never negative
+ * @throws IllegalArgumentException if the order contains an unknown product
+ * @see TaxRules
+ * @since 1.4
+ */
+public BigDecimal total(Order order) { … }</textarea></div>
+<p><strong>Shipping an application:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Produces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jar</code></td>
+<td>a JAR; users need a JDK/JRE installed</td>
+</tr>
+<tr>
+<td>"fat"/"uber" JAR (Maven Shade, Gradle Shadow)</td>
+<td>one JAR with all dependencies inside</td>
+</tr>
+<tr>
+<td><code>jlink</code></td>
+<td>a trimmed runtime image containing only the modules used (tens of MB instead of hundreds)</td>
+</tr>
+<tr>
+<td><code>jpackage</code></td>
+<td>a native installer (<code>.msi</code>, <code>.dmg</code>, <code>.deb</code>) with a bundled runtime</td>
+</tr>
+<tr>
+<td>GraalVM Native Image</td>
+<td>a native executable compiled ahead of time; millisecond start-up, smaller memory, some limits on reflection</td>
+</tr>
+<tr>
+<td>container image (Docker, Jib)</td>
+<td>the application plus a runtime, for servers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Running source directly:</strong> <code>java Hello.java</code> compiles and runs a single file in memory (Java 11); since Java 22, the launcher also compiles other source files it needs from the same directory tree, so small multi-file programs need no build step at all.</p>
+<h2 id="challenge-questions"><a class="anchor" href="#challenge-questions">#</a>Challenge questions</h2>
+<p><strong>1.</strong> Why can't you use <code>public class sun.misc.Unsafe</code> from a modern JDK without extra flags, even though the class is <code>public</code>?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>It lives in the <code>jdk.unsupported</code> module (and other internals in <code>java.base</code> packages such as <code>jdk.internal.misc</code>) whose packages aren't exported to application code, or only exported with warnings. Under the module system, <code>public</code> means accessible to other modules <strong>only if the package is exported</strong>. Since Java 16, strong encapsulation of internals is enforced by default; access requires command-line flags such as <code>--add-exports</code> or <code>--add-opens</code>, which make the dependency on internals explicit. (<code>sun.misc.Unsafe</code>'s memory-access methods are also being removed in favour of the supported <code>VarHandle</code> and FFM APIs.)</p></div></details>
+<p><strong>2.</strong> Library A requires <code>commons-x:2.1</code>, library B requires <code>commons-x:3.0</code>, and your application needs both A and B. What can go wrong, and what are your options?</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>Only one version of <code>commons-x</code> can be on the classpath. If version 3.0 removed or changed methods that A calls, A fails at run time with <code>NoSuchMethodError</code> or <code>NoClassDefFoundError</code> when it reaches that code, even though everything compiled. Options: find versions of A and B that agree; check whether 3.0 is actually backward compatible for A's usage and force it (Maven <code>dependencyManagement</code>, Gradle constraints); <strong>shade</strong> (relocate) one copy into a different package inside A's JAR; or isolate the libraries with separate class loaders (as application servers and plugin systems do).</p></div></details>
+<p><strong>3.</strong> What problem does <code>requires transitive</code> solve? Give an example.</p>
+<details class="answer"><summary>Answer</summary><div class="answer-body"><p>If module <code>shop</code> has a public method <code>Money total()</code> where <code>Money</code> comes from module <code>money</code>, then any module that requires <code>shop</code> and calls <code>total()</code> must also read <code>money</code>, or it can't use the return type. With <code>requires transitive money;</code> in <code>shop</code>'s descriptor, every module that requires <code>shop</code> automatically reads <code>money</code>, so clients don't need to know about and repeat <code>shop</code>'s API dependencies.</p></div></details>
+<h2 id="module-project-a-mini-build-tool"><a class="anchor" href="#module-project-a-mini-build-tool">#</a>Module project: a mini build tool</h2>
+<p><strong>Goal.</strong> Model what a build tool and the module system check before compiling anything. Input: a list of module descriptors in a simplified text format:</p>
+<div class="code" data-lang="text" data-mode=""><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">module app   requires shop, util   exports -
+</span><span class="ln">module shop  requires money        exports shop.api
+</span><span class="ln">module money requires -            exports money
+</span><span class="ln">module util  requires -            exports util
+</span><span class="ln">uses app -&gt; shop.internal
+</span></code></pre><textarea class="raw" hidden>module app   requires shop, util   exports -
+module shop  requires money        exports shop.api
+module money requires -            exports money
+module util  requires -            exports util
+uses app -&gt; shop.internal</textarea></div>
+<p>Write a program that:</p>
+<ul>
+<li>parses the descriptors (a <code>record Module(String name, Set&lt;String&gt; requires, Set&lt;String&gt; exports)</code>);</li>
+<li>reports <strong>missing</strong> modules (required but not declared);</li>
+<li>detects <strong>cycles</strong> in the <code>requires</code> graph and prints one cycle;</li>
+<li>computes a <strong>build order</strong> (dependencies first) when there is no cycle;</li>
+<li>checks <code>uses X -&gt; package</code> lines: module X may use a package only if it belongs to X itself or is exported by a module that X <strong>reads</strong> (directly, or through <code>requires transitive</code>, written <code>requires transitive:money</code>).</li>
+</ul>
+<details class="answer"><summary>Full solution with line-by-line explanation</summary><div class="answer-body"><div class="code runnable" data-lang="java" data-mode=""><div class="code-head"><span class="code-label">Java</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayDeque</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Deque</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.HashMap</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.LinkedHashMap</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.LinkedHashSet</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Optional</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Set</span><span class="p">;</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.TreeSet</span><span class="p">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">record</span> <span class="nc">Module</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">requires</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">transitive</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">exports</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">record</span> <span class="nc">Use</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="kd">module</span><span class="err">,</span> <span class="nc">String</span><span class="w"> </span><span class="n">pkg</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ModuleGraph</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Module</span><span class="o">&gt;</span><span class="w"> </span><span class="n">modules</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LinkedHashMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Use</span><span class="o">&gt;</span><span class="w"> </span><span class="kd">uses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LinkedHashSet</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">s</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"-"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">part</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">"\\s*,\\s*"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">out</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">part</span><span class="p">.</span><span class="na">strip</span><span class="p">());</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="na">strip</span><span class="p">().</span><span class="na">split</span><span class="p">(</span><span class="s">"\n"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw</span><span class="p">.</span><span class="na">strip</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">line</span><span class="p">.</span><span class="na">startsWith</span><span class="p">(</span><span class="s">"module "</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">"\\s+(?=requires|exports)"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">7</span><span class="p">).</span><span class="na">strip</span><span class="p">();</span>
+</span><span class="ln"><span class="w">                </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LinkedHashSet</span><span class="o">&lt;&gt;</span><span class="p">(),</span><span class="w"> </span><span class="n">trans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LinkedHashSet</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">list</span><span class="p">(</span><span class="n">p</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">8</span><span class="p">).</span><span class="na">strip</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">startsWith</span><span class="p">(</span><span class="s">"transitive:"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                        </span><span class="n">String</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">11</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                        </span><span class="n">req</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">m</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                        </span><span class="n">trans</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">m</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                        </span><span class="n">req</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">r</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                    </span><span class="p">}</span>
+</span><span class="ln"><span class="w">                </span><span class="p">}</span>
+</span><span class="ln"><span class="w">                </span><span class="n">modules</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Module</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">req</span><span class="p">,</span><span class="w"> </span><span class="n">trans</span><span class="p">,</span><span class="w"> </span><span class="n">list</span><span class="p">(</span><span class="n">p</span><span class="o">[</span><span class="mi">2</span><span class="o">]</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">7</span><span class="p">).</span><span class="na">strip</span><span class="p">())));</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">line</span><span class="p">.</span><span class="na">startsWith</span><span class="p">(</span><span class="s">"uses "</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">5</span><span class="p">).</span><span class="na">split</span><span class="p">(</span><span class="s">"-&gt;"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                </span><span class="kd">uses</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Use</span><span class="p">(</span><span class="n">p</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">.</span><span class="na">strip</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">.</span><span class="na">strip</span><span class="p">()));</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">missing</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeSet</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="n">modules</span><span class="p">.</span><span class="na">values</span><span class="p">().</span><span class="na">forEach</span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">requires</span><span class="p">().</span><span class="na">stream</span><span class="p">().</span><span class="na">filter</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">!</span><span class="n">modules</span><span class="p">.</span><span class="na">containsKey</span><span class="p">(</span><span class="n">r</span><span class="p">)).</span><span class="na">forEach</span><span class="p">(</span><span class="n">out</span><span class="p">::</span><span class="n">add</span><span class="p">));</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="nf">findCycle</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashMap</span><span class="o">&lt;&gt;</span><span class="p">();</span><span class="w">        </span><span class="c1">// 0 = unvisited, 1 = on the current path, 2 = done</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Deque</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayDeque</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">modules</span><span class="p">.</span><span class="na">keySet</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dfs</span><span class="p">(</span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">isPresent</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Optional</span><span class="p">.</span><span class="na">empty</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">Deque</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">getOrDefault</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">modules</span><span class="p">.</span><span class="na">containsKey</span><span class="p">(</span><span class="n">m</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Optional</span><span class="p">.</span><span class="na">empty</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                                         </span><span class="c1">// back edge: m is already on the path</span>
+</span><span class="ln"><span class="w">            </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cycle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="kt">boolean</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">path</span><span class="p">.</span><span class="na">reversed</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">in</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">m</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                    </span><span class="n">cycle</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+</span><span class="ln"><span class="w">                </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">            </span><span class="n">cycle</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">m</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Optional</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">cycle</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="n">state</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">path</span><span class="p">.</span><span class="na">push</span><span class="p">(</span><span class="n">m</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">modules</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">m</span><span class="p">).</span><span class="na">requires</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dfs</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">isPresent</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="n">path</span><span class="p">.</span><span class="na">pop</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="n">state</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Optional</span><span class="p">.</span><span class="na">empty</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">buildOrder</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LinkedHashSet</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">modules</span><span class="p">.</span><span class="na">keySet</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">visit</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">done</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">order</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">done</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">order</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">modules</span><span class="p">.</span><span class="na">containsKey</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">done</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">m</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">modules</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">m</span><span class="p">).</span><span class="na">requires</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">visit</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">done</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="n">order</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">m</span><span class="p">);</span><span class="w">                                          </span><span class="c1">// after all its dependencies</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">reads</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeSet</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Deque</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">todo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayDeque</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">modules</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">m</span><span class="p">).</span><span class="na">requires</span><span class="p">());</span>
+</span><span class="ln"><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">todo</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">todo</span><span class="p">.</span><span class="na">pop</span><span class="p">();</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">modules</span><span class="p">.</span><span class="na">containsKey</span><span class="p">(</span><span class="n">r</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="n">todo</span><span class="p">.</span><span class="na">addAll</span><span class="p">(</span><span class="n">modules</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">r</span><span class="p">).</span><span class="na">transitive</span><span class="p">());</span><span class="w">       </span><span class="c1">// readability flows through requires transitive</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">checkUse</span><span class="p">(</span><span class="n">Use</span><span class="w"> </span><span class="n">u</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Module</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modules</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">u</span><span class="p">.</span><span class="na">module</span><span class="p">());</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"unknown module "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">module</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">().</span><span class="na">startsWith</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">name</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">name</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"OK (own package)"</span><span class="p">;</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">reads</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="na">name</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">Module</span><span class="w"> </span><span class="n">dep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modules</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">r</span><span class="p">);</span>
+</span><span class="ln"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dep</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dep</span><span class="p">.</span><span class="na">exports</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="s">"OK (exported by "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">")"</span><span class="p">;</span>
+</span><span class="ln"><span class="w">            </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">Module</span><span class="o">&gt;</span><span class="w"> </span><span class="n">owner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modules</span><span class="p">.</span><span class="na">values</span><span class="p">().</span><span class="na">stream</span><span class="p">()</span>
+</span><span class="ln"><span class="w">                </span><span class="p">.</span><span class="na">filter</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="na">exports</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">())</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="na">name</span><span class="p">())</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">().</span><span class="na">startsWith</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="na">name</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="p">))</span>
+</span><span class="ln"><span class="w">                </span><span class="p">.</span><span class="na">findFirst</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">owner</span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="na">exports</span><span class="p">().</span><span class="na">contains</span><span class="p">(</span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">())</span>
+</span><span class="ln"><span class="w">                        </span><span class="o">?</span><span class="w"> </span><span class="s">"ERROR: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="na">name</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" doesn't read "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="na">name</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", which exports "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">()</span>
+</span><span class="ln"><span class="w">                        </span><span class="p">:</span><span class="w"> </span><span class="s">"ERROR: package "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" is not exported by "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="na">name</span><span class="p">())</span>
+</span><span class="ln"><span class="w">                </span><span class="p">.</span><span class="na">orElse</span><span class="p">(</span><span class="s">"ERROR: package "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" not found in any module"</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"== "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">title</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">ModuleGraph</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ModuleGraph</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="n">g</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="n">text</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"modules: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="na">modules</span><span class="p">.</span><span class="na">keySet</span><span class="p">());</span>
+</span><span class="ln"><span class="w">        </span><span class="n">Set</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="na">missing</span><span class="p">();</span>
+</span><span class="ln"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">missing</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"missing modules: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">missing</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="n">g</span><span class="p">.</span><span class="na">findCycle</span><span class="p">().</span><span class="na">ifPresentOrElse</span><span class="p">(</span>
+</span><span class="ln"><span class="w">                </span><span class="n">c</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"cycle: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">join</span><span class="p">(</span><span class="s">" -&gt; "</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" (no build order exists)"</span><span class="p">),</span>
+</span><span class="ln"><span class="w">                </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"build order: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="na">buildOrder</span><span class="p">()));</span>
+</span><span class="ln"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Use</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="na">uses</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%-6s uses %-14s %s%n"</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">module</span><span class="p">(),</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="na">pkg</span><span class="p">(),</span><span class="w"> </span><span class="n">g</span><span class="p">.</span><span class="na">checkUse</span><span class="p">(</span><span class="n">u</span><span class="p">));</span>
+</span><span class="ln"><span class="w">        </span><span class="p">}</span>
+</span><span class="ln"><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span class="ln"><span class="w">        </span><span class="n">report</span><span class="p">(</span><span class="s">"a healthy project"</span><span class="p">,</span><span class="w"> </span><span class="s">"""</span>
+</span><span class="ln"><span class="s">                module app   requires shop, util   exports -</span>
+</span><span class="ln"><span class="s">                module shop  requires transitive:money, http   exports shop.api</span>
+</span><span class="ln"><span class="s">                module money requires -            exports money</span>
+</span><span class="ln"><span class="s">                module util  requires -            exports util</span>
+</span><span class="ln"><span class="s">                module http  requires -            exports http.client</span>
+</span><span class="ln"><span class="s">                uses app -&gt; shop.api</span>
+</span><span class="ln"><span class="s">                uses app -&gt; money</span>
+</span><span class="ln"><span class="s">                uses app -&gt; shop.internal</span>
+</span><span class="ln"><span class="s">                uses app -&gt; http.client</span>
+</span><span class="ln"><span class="s">                uses shop -&gt; shop.internal</span>
+</span><span class="ln"><span class="s">                """</span><span class="p">);</span>
+</span><span class="ln"><span class="w">        </span><span class="n">report</span><span class="p">(</span><span class="s">"a broken project"</span><span class="p">,</span><span class="w"> </span><span class="s">"""</span>
+</span><span class="ln"><span class="s">                module a requires b       exports a</span>
+</span><span class="ln"><span class="s">                module b requires c       exports b</span>
+</span><span class="ln"><span class="s">                module c requires a, zzz  exports c</span>
+</span><span class="ln"><span class="s">                uses a -&gt; c</span>
+</span><span class="ln"><span class="s">                """</span><span class="p">);</span>
+</span><span class="ln"><span class="w">    </span><span class="p">}</span>
+</span><span class="ln"><span class="p">}</span>
+</span></code></pre><textarea class="raw" hidden>import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
+
+record Module(String name, Set&lt;String&gt; requires, Set&lt;String&gt; transitive, Set&lt;String&gt; exports) {}
+
+record Use(String module, String pkg) {}
+
+final class ModuleGraph {
+    final Map&lt;String, Module&gt; modules = new LinkedHashMap&lt;&gt;();
+    final List&lt;Use&gt; uses = new ArrayList&lt;&gt;();
+
+    static Set&lt;String&gt; list(String s) {
+        Set&lt;String&gt; out = new LinkedHashSet&lt;&gt;();
+        if (!s.equals(&quot;-&quot;)) {
+            for (String part : s.split(&quot;\\s*,\\s*&quot;)) {
+                out.add(part.strip());
+            }
+        }
+        return out;
+    }
+
+    void parse(String text) {
+        for (String raw : text.strip().split(&quot;\n&quot;)) {
+            String line = raw.strip();
+            if (line.startsWith(&quot;module &quot;)) {
+                String[] p = line.split(&quot;\\s+(?=requires|exports)&quot;);
+                String name = p[0].substring(7).strip();
+                Set&lt;String&gt; req = new LinkedHashSet&lt;&gt;(), trans = new LinkedHashSet&lt;&gt;();
+                for (String r : list(p[1].substring(8).strip())) {
+                    if (r.startsWith(&quot;transitive:&quot;)) {
+                        String m = r.substring(11);
+                        req.add(m);
+                        trans.add(m);
+                    } else {
+                        req.add(r);
+                    }
+                }
+                modules.put(name, new Module(name, req, trans, list(p[2].substring(7).strip())));
+            } else if (line.startsWith(&quot;uses &quot;)) {
+                String[] p = line.substring(5).split(&quot;-&gt;&quot;);
+                uses.add(new Use(p[0].strip(), p[1].strip()));
+            }
+        }
+    }
+
+    Set&lt;String&gt; missing() {
+        Set&lt;String&gt; out = new TreeSet&lt;&gt;();
+        modules.values().forEach(m -&gt; m.requires().stream().filter(r -&gt; !modules.containsKey(r)).forEach(out::add));
+        return out;
+    }
+
+    Optional&lt;List&lt;String&gt;&gt; findCycle() {
+        Map&lt;String, Integer&gt; state = new HashMap&lt;&gt;();        // 0 = unvisited, 1 = on the current path, 2 = done
+        Deque&lt;String&gt; path = new ArrayDeque&lt;&gt;();
+        for (String start : modules.keySet()) {
+            Optional&lt;List&lt;String&gt;&gt; c = dfs(start, state, path);
+            if (c.isPresent()) {
+                return c;
+            }
+        }
+        return Optional.empty();
+    }
+
+    private Optional&lt;List&lt;String&gt;&gt; dfs(String m, Map&lt;String, Integer&gt; state, Deque&lt;String&gt; path) {
+        int s = state.getOrDefault(m, 0);
+        if (s == 2 || !modules.containsKey(m)) {
+            return Optional.empty();
+        }
+        if (s == 1) {                                         // back edge: m is already on the path
+            List&lt;String&gt; cycle = new ArrayList&lt;&gt;();
+            boolean in = false;
+            for (String p : path.reversed()) {
+                in |= p.equals(m);
+                if (in) {
+                    cycle.add(p);
+                }
+            }
+            cycle.add(m);
+            return Optional.of(cycle);
+        }
+        state.put(m, 1);
+        path.push(m);
+        for (String r : modules.get(m).requires()) {
+            Optional&lt;List&lt;String&gt;&gt; c = dfs(r, state, path);
+            if (c.isPresent()) {
+                return c;
+            }
+        }
+        path.pop();
+        state.put(m, 2);
+        return Optional.empty();
+    }
+
+    List&lt;String&gt; buildOrder() {
+        List&lt;String&gt; order = new ArrayList&lt;&gt;();
+        Set&lt;String&gt; done = new LinkedHashSet&lt;&gt;();
+        for (String m : modules.keySet()) {
+            visit(m, done, order);
+        }
+        return order;
+    }
+
+    private void visit(String m, Set&lt;String&gt; done, List&lt;String&gt; order) {
+        if (!modules.containsKey(m) || !done.add(m)) {
+            return;
+        }
+        for (String r : modules.get(m).requires()) {
+            visit(r, done, order);
+        }
+        order.add(m);                                          // after all its dependencies
+    }
+
+    Set&lt;String&gt; reads(String m) {
+        Set&lt;String&gt; out = new TreeSet&lt;&gt;();
+        Deque&lt;String&gt; todo = new ArrayDeque&lt;&gt;(modules.get(m).requires());
+        while (!todo.isEmpty()) {
+            String r = todo.pop();
+            if (out.add(r) &amp;&amp; modules.containsKey(r)) {
+                todo.addAll(modules.get(r).transitive());       // readability flows through requires transitive
+            }
+        }
+        return out;
+    }
+
+    String checkUse(Use u) {
+        Module m = modules.get(u.module());
+        if (m == null) {
+            return &quot;unknown module &quot; + u.module();
+        }
+        if (u.pkg().startsWith(m.name() + &quot;.&quot;) || u.pkg().equals(m.name())) {
+            return &quot;OK (own package)&quot;;
+        }
+        for (String r : reads(m.name())) {
+            Module dep = modules.get(r);
+            if (dep != null &amp;&amp; dep.exports().contains(u.pkg())) {
+                return &quot;OK (exported by &quot; + r + &quot;)&quot;;
+            }
+        }
+        Optional&lt;Module&gt; owner = modules.values().stream()
+                .filter(x -&gt; x.exports().contains(u.pkg()) || u.pkg().equals(x.name()) || u.pkg().startsWith(x.name() + &quot;.&quot;))
+                .findFirst();
+        return owner.map(o -&gt; o.exports().contains(u.pkg())
+                        ? &quot;ERROR: &quot; + m.name() + &quot; doesn&#x27;t read &quot; + o.name() + &quot;, which exports &quot; + u.pkg()
+                        : &quot;ERROR: package &quot; + u.pkg() + &quot; is not exported by &quot; + o.name())
+                .orElse(&quot;ERROR: package &quot; + u.pkg() + &quot; not found in any module&quot;);
+    }
+}
+
+class Main {
+    static void report(String title, String text) {
+        System.out.println(&quot;== &quot; + title);
+        ModuleGraph g = new ModuleGraph();
+        g.parse(text);
+        System.out.println(&quot;modules: &quot; + g.modules.keySet());
+        Set&lt;String&gt; missing = g.missing();
+        if (!missing.isEmpty()) {
+            System.out.println(&quot;missing modules: &quot; + missing);
+        }
+        g.findCycle().ifPresentOrElse(
+                c -&gt; System.out.println(&quot;cycle: &quot; + String.join(&quot; -&gt; &quot;, c) + &quot; (no build order exists)&quot;),
+                () -&gt; System.out.println(&quot;build order: &quot; + g.buildOrder()));
+        for (Use u : g.uses) {
+            System.out.printf(&quot;%-6s uses %-14s %s%n&quot;, u.module(), u.pkg(), g.checkUse(u));
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        report(&quot;a healthy project&quot;, &quot;&quot;&quot;
+                module app   requires shop, util   exports -
+                module shop  requires transitive:money, http   exports shop.api
+                module money requires -            exports money
+                module util  requires -            exports util
+                module http  requires -            exports http.client
+                uses app -&gt; shop.api
+                uses app -&gt; money
+                uses app -&gt; shop.internal
+                uses app -&gt; http.client
+                uses shop -&gt; shop.internal
+                &quot;&quot;&quot;);
+        report(&quot;a broken project&quot;, &quot;&quot;&quot;
+                module a requires b       exports a
+                module b requires c       exports b
+                module c requires a, zzz  exports c
+                uses a -&gt; c
+                &quot;&quot;&quot;);
+    }
+}</textarea></div>
+<p><strong>Parsing.</strong> Each <code>module</code> line is split just before the words <code>requires</code> and <code>exports</code> with a <strong>lookahead</strong> (<code>\s+(?=requires|exports)</code>), so the keywords stay attached to their lists. A requirement written <code>transitive:money</code> is recorded both as a normal requirement and in the <code>transitive</code> set.</p>
+<p><strong>Missing modules</strong> are requirements with no matching descriptor: <code>zzz</code> in the second project. A real launcher refuses to start in that case (reliable configuration).</p>
+<p><strong>Cycle detection</strong> is a depth-first search with three states: unvisited, on the current path, finished. Reaching a module that is <em>on the current path</em> means a back edge, i.e. a cycle; the path stack is then read from the bottom to extract exactly the modules in the cycle. The module system forbids cycles in <code>requires</code>, because modules must be resolvable and initialisable in some order.</p>
+<p><strong>Build order</strong> is a post-order DFS: a module is added only after all its requirements, which is a topological order of the dependency graph (Module 9 used Kahn's algorithm for the same problem).</p>
+<p><strong>Readability and exports.</strong> <code>reads(m)</code> is the set of modules whose exported packages <code>m</code> can see: its direct requirements plus everything reachable through <code>requires transitive</code> edges. So <code>app</code> reads <code>money</code> through <code>shop</code>'s transitive requirement but not <code>http</code>, which <code>shop</code> requires without <code>transitive</code>. <code>checkUse</code> then mirrors the compiler's check: a package is accessible if it's the module's own, or exported by a module it reads; otherwise the error says which condition failed: the package isn't exported at all (<code>shop.internal</code>), or it is exported but by a module that the user doesn't read (<code>http.client</code>).</p>
+<p><strong>Extensions.</strong> Support qualified exports (<code>exports shop.spi to plugins</code>); detect <strong>split packages</strong> (the same package in two modules, which the module system forbids); assign each module to a build "wave" so independent modules can compile in parallel; read real <code>module-info.java</code> files with regular expressions.</p></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="15-packages-modules-and-builds">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="14-io-and-nio.html">← 14. Files and I/O</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/memviz.js" defer></script>
+<script src="../assets/widgets.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
