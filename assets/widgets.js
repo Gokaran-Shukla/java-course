@@ -1,4 +1,4 @@
-/* C Mastery – interactive widgets: intbits, floatbits, endian, ptrarith, structpad, ascii, bitops, sortviz, bsearch, bigo, editdist, cachesim, amdahl. */
+/* Java Mastery – interactive widgets: hashmap, intbits, floatbits, endian, ptrarith, structpad, ascii, bitops, sortviz, bsearch, bigo, editdist, cachesim, amdahl. */
 (function () {
   "use strict";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -474,6 +474,54 @@
     }
     el.querySelectorAll("input").forEach((i) => (i.oninput = render));
     render();
+  };
+
+  /* -------------------------------------------- java.util.HashMap internals */
+  W.hashmap = (el, a) => {
+    const hashStr = (k) => { let h = 0; for (const ch of k) { for (let i = 0; i < ch.length; i++) h = (Math.imul(31, h) + ch.charCodeAt(i)) | 0; } return h; };
+    const spread = (h) => (h ^ (h >>> 16)) | 0;
+    let cap = +(a.cap || 8), buckets = [], size = 0, log = [];
+    const reset = () => { cap = +(a.cap || 8); buckets = Array.from({ length: cap }, () => []); size = 0; log = []; };
+    el.innerHTML = `<div class="w-head"><span class="w-tag">Widget</span><b>Inside java.util.HashMap: hashing, buckets, collisions and resizing</b></div>
+      <div class="w-row">key <input class="hm-k" type="text" size="10" value="apple"> value <input class="hm-v" type="text" size="5" value="1">
+        <button class="cbtn hm-put">put</button><button class="cbtn hm-get">get</button><button class="cbtn hm-rem">remove</button>
+        <button class="cbtn hm-col">collide: "Aa" & "BB"</button><button class="cbtn hm-many">put 10 fruits</button><button class="cbtn hm-clr">clear</button></div>
+      <div class="hm-calc small" style="font-family:var(--mono);margin:6px 0"></div>
+      <div class="hm-b" style="display:grid;gap:3px;font:13px var(--mono)"></div>
+      <div class="hm-stat small" style="margin-top:6px"></div><ol class="hm-log small" style="margin:6px 0 0;padding-left:20px"></ol>
+      <p class="muted small">index = (capacity − 1) &amp; (h ^ (h &gt;&gt;&gt; 16)), where h = key.hashCode(). When size exceeds 0.75 × capacity, the table doubles and every entry is redistributed. In the real HashMap, a bucket with 8 or more entries (in a table of at least 64) turns into a red-black tree, so even heavy collisions cost O(log n).</p>`;
+    const $ = (c) => el.querySelector(c), kin = $(".hm-k"), vin = $(".hm-v");
+    const idx = (k) => (cap - 1) & spread(hashStr(k));
+    function calc(k) {
+      const h = hashStr(k), s = spread(h), i = (cap - 1) & s;
+      $(".hm-calc").innerHTML = `"${esc(k)}".hashCode() = ${h} → spread = ${s} → index = ${s} &amp; ${cap - 1} = <b>${i}</b>`;
+      return i;
+    }
+    function draw(hl) {
+      $(".hm-b").innerHTML = buckets.map((b, i) => `<div style="display:flex;gap:6px;align-items:center"><span style="width:28px;text-align:right;opacity:.6">[${i}]</span>` +
+        (b.length ? b.map(([k, v]) => `<span style="padding:2px 7px;border-radius:6px;border:1px solid var(--line);background:${k === hl ? "#f2b63233" : "var(--bg)"}">${esc(k)}=${esc(v)}</span>`).join("<span style='opacity:.5'>→</span>") : "<span style='opacity:.35'>null</span>") + `</div>`).join("");
+      const used = buckets.filter((b) => b.length).length, longest = Math.max(...buckets.map((b) => b.length));
+      $(".hm-stat").innerHTML = `size <b>${size}</b> · capacity <b>${cap}</b> · load factor ${(size / cap).toFixed(2)} (resize above 0.75, at size ${Math.floor(cap * 0.75) + 1}) · buckets used ${used} · longest chain ${longest}`;
+      $(".hm-log").innerHTML = log.slice(-6).map((l) => `<li>${l}</li>`).join("");
+    }
+    function resize() {
+      const old = buckets.flat(); cap *= 2; buckets = Array.from({ length: cap }, () => []);
+      for (const [k, v] of old) buckets[idx(k)].push([k, v]);
+      log.push(`<b>resize</b>: table doubled to ${cap}; every entry re-indexed (an entry stays at index i or moves to i + ${cap / 2})`);
+    }
+    function put(k, v) {
+      const i = calc(k), b = buckets[i], e = b.find((x) => x[0] === k);
+      if (e) { log.push(`put("${esc(k)}"): key exists in bucket ${i}, value replaced (${esc(e[1])} → ${esc(v)})`); e[1] = v; }
+      else { b.push([k, v]); size++; log.push(`put("${esc(k)}"): bucket ${i} ${b.length > 1 ? "already had " + (b.length - 1) + " entr" + (b.length > 2 ? "ies: collision, appended to the chain" : "y: collision, appended to the chain") : "was empty"}`); if (size > cap * 0.75) resize(); }
+      draw(k);
+    }
+    $(".hm-put").onclick = () => put(kin.value, vin.value);
+    $(".hm-get").onclick = () => { const k = kin.value, i = calc(k), b = buckets[i], e = b.find((x) => x[0] === k); log.push(`get("${esc(k)}"): bucket ${i}, compared with equals() against ${b.length} entr${b.length === 1 ? "y" : "ies"} → ${e ? esc(e[1]) : "null"}`); draw(k); };
+    $(".hm-rem").onclick = () => { const k = kin.value, i = calc(k), b = buckets[i], j = b.findIndex((x) => x[0] === k); if (j >= 0) { b.splice(j, 1); size--; } log.push(`remove("${esc(k)}"): ${j >= 0 ? "unlinked from bucket " + i : "not present"}`); draw(); };
+    $(".hm-col").onclick = () => { put("Aa", "1"); put("BB", "2"); log.push(`"Aa" and "BB" both have hashCode 2112: equal hashes always share a bucket, and equals() tells them apart`); draw("BB"); };
+    $(".hm-many").onclick = () => { ["apple", "banana", "cherry", "date", "elder", "fig", "grape", "kiwi", "lemon", "mango"].forEach((f, i) => put(f, String(i + 1))); };
+    $(".hm-clr").onclick = () => { reset(); calc(kin.value); draw(); };
+    reset(); calc(kin.value); draw();
   };
 
   function init() {
