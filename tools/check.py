@@ -12,6 +12,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HARNESS = (ROOT / "assets" / "Harness.java").read_text()
+
+
+def assemble(*parts: str) -> str:
+    """Join solution/starter, harness and tests, hoisting all import lines to the top (as app.js does)."""
+    body = "\n\n".join(parts)
+    imports = []
+    for m in re.finditer(r"^import\s+[\w.*\s]+;[ \t]*$", body, re.M):
+        if m.group(0).strip() not in imports:
+            imports.append(m.group(0).strip())
+    body = re.sub(r"^import\s+[\w.*\s]+;[ \t]*$", "", body, flags=re.M)
+    return "\n".join(imports) + "\n" + body
 SHOW = os.environ.get("SHOW") == "1"
 ENV = {k: v for k, v in os.environ.items() if k not in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS")}
 UNPUBLIC = re.compile(r"^(\s*)public\s+((?:(?:final|abstract|sealed|non-sealed|strictfp)\s+)*(?:class|interface|record|enum|@interface)\s)", re.M)
@@ -125,7 +136,7 @@ def check_exercise(fname, title, parts, ln):
         if need not in parts:
             return [f"{tag} missing {need}"], ""
     probs = []
-    r = compile_run(parts["solution"] + "\n\n" + HARNESS + "\n\n" + parts["tests"])
+    r = compile_run(assemble(parts["solution"], HARNESS, parts["tests"]))
     if not r["compiled"]:
         return [f"{tag} solution does not compile:\n{r['cerr'][:1500]}"], ""
     p, fails, end = parse_checks(r["out"])
@@ -133,7 +144,7 @@ def check_exercise(fname, title, parts, ln):
         probs.append(f"{tag} solution fails: {fails[:5]} exit {r['code']}\n{r['err'][:800]}")
     if r["cerr"].strip():
         probs.append(f"{tag} solution has javac warnings:\n{r['cerr'][:600]}")
-    s = compile_run(parts["starter"] + "\n\n" + HARNESS + "\n\n" + parts["tests"])
+    s = compile_run(assemble(parts["starter"], HARNESS, parts["tests"]))
     if s["compiled"]:
         sp, sf, se = parse_checks(s["out"])
         if se and s["code"] == 0 and not sf and int(se.group(1)) == int(se.group(2)):

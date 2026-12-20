@@ -61,6 +61,12 @@
   const GODBOLT_ID = "java2500";          // OpenJDK 25 (long-term support)
   const BACKEND = "OpenJDK 25 (Compiler Explorer)";
   const lines = (arr) => (arr || []).map((x) => x.text).join("\n");
+  const IMPORT_RE = /^import\s+[\w.*\s]+;[ \t]*$/gm;
+  const hoistImports = (src) => {
+    const seen = [];
+    (src.match(IMPORT_RE) || []).forEach((l) => { l = l.trim(); if (!seen.includes(l)) seen.push(l); });
+    return seen.join("\n") + "\n" + src.replace(IMPORT_RE, "");
+  };
   const unpublic = (src) => src.replace(/^(\s*)public\s+((?:(?:final|abstract|sealed|non-sealed|strictfp)\s+)*(?:class|interface|record|enum|@interface)\s)/gm, "$1$2");
 
   async function fetchJSON(url, body, timeoutMs) {
@@ -257,7 +263,7 @@
       results.textContent = "Compiling your code with the tests (javac) and running them…";
       try {
         const h = await harness();
-        const src = `${ed.value}\n\n${h}\n\n${tests}\n`;
+        const src = hoistImports(`${ed.value}\n\n${h}\n\n${tests}\n`);
         const r = await CRun.run(src);
         let html = "";
         if (!r.compiled) {
