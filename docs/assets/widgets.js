@@ -1,4 +1,4 @@
-/* Java Mastery – interactive widgets: hashmap, gcgen, intbits, floatbits, endian, ptrarith, structpad, ascii, bitops, sortviz, bsearch, bigo, editdist, cachesim, amdahl. */
+/* Java Mastery – interactive widgets: hashmap, gcgen, interleave, intbits, floatbits, endian, ptrarith, structpad, ascii, bitops, sortviz, bsearch, bigo, editdist, cachesim, amdahl. */
 (function () {
   "use strict";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -583,6 +583,48 @@
     $(".gc-auto").onclick = () => { for (let i = 0; i < 10; i++) { alloc(); alloc(); dropTemps(); if (Math.random() < 0.15) { const ids = old.filter(() => Math.random() < 0.3); ids.forEach((id) => { objs.get(id).longLived = false; roots.delete(id); }); for (const o of objs.values()) o.refs = o.refs.filter((r) => !ids.includes(r)); } } };
     $(".gc-reset").onclick = () => { eden = []; s0 = []; s1 = []; old = []; objs.clear(); roots = new Set(); log = []; stats = { minor: 0, major: 0, copied: 0, promoted: 0, freed: 0 }; draw(); };
     draw();
+  };
+
+  /* -------------------------------------------- thread interleaving: the lost update */
+  W.interleave = (el, a) => {
+    const steps = ["read count into a register", "add 1 to the register", "write the register back to count"];
+    let st;
+    const reset = () => { st = { mem: 0, pc: [0, 0], reg: [0, 0], log: [], locked: false, holder: -1 }; };
+    el.innerHTML = `<div class="w-head"><span class="w-tag">Widget</span><b>Two threads run <code>count++</code>: you are the scheduler</b></div>
+      <div class="w-row"><button class="cbtn il-a">step thread A</button><button class="cbtn il-b">step thread B</button>
+        <label class="small"><input type="checkbox" class="il-sync"> make it <code>synchronized</code></label>
+        <button class="cbtn il-bad">show a bad schedule</button><button class="cbtn il-reset">reset</button></div>
+      <div class="il-view" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0;font:13px var(--mono)"></div>
+      <ol class="il-log small" style="margin:0;padding-left:20px"></ol>
+      <p class="muted small"><code>count++</code> is three machine-level steps, not one. If thread B reads <code>count</code> after A has read it but before A writes it back, both write the same value and one increment is lost: a <b>race condition</b>. With <code>synchronized</code>, a thread must hold the lock for all three steps, so the other thread can't start until it has finished, and the steps can no longer interleave.</p>`;
+    const $ = (c) => el.querySelector(c);
+    function col(t) {
+      const name = t ? "B" : "A", pc = st.pc[t];
+      const lines = steps.map((s, i) => `<div style="padding:2px 6px;border-radius:5px;${i === pc ? "background:#f2b63233;font-weight:700" : i < pc ? "opacity:.45;text-decoration:line-through" : ""}">${i + 1}. ${s}</div>`).join("");
+      return `<div style="border:1px solid var(--line);border-radius:8px;padding:6px"><b>Thread ${name}</b> ${pc >= 3 ? "✓ done" : ""}<div>register = ${st.reg[t]}</div>${lines}</div>`;
+    }
+    function draw() {
+      const done = st.pc[0] >= 3 && st.pc[1] >= 3;
+      $(".il-view").innerHTML = col(0) + `<div style="border:2px solid var(--accent);border-radius:8px;padding:6px;text-align:center"><b>shared memory</b><div style="font-size:28px;margin:8px 0">count = ${st.mem}</div>${st.locked ? `<div class="small">🔒 lock held by ${st.holder ? "B" : "A"}</div>` : ""}${done ? `<div class="small" style="color:${st.mem === 2 ? "#2e9d62" : "#c0392b"}"><b>${st.mem === 2 ? "correct: 2" : "lost update! expected 2"}</b></div>` : ""}</div>` + col(1);
+      $(".il-log").innerHTML = st.log.slice(-6).map((l) => `<li>${l}</li>`).join("");
+    }
+    function step(t) {
+      const name = t ? "B" : "A", pc = st.pc[t], sync = $(".il-sync").checked;
+      if (pc >= 3) return;
+      if (sync && pc === 0) {
+        if (st.locked && st.holder !== t) { st.log.push(`thread ${name} tries to enter synchronized: <b>blocked</b>, ${st.holder ? "B" : "A"} holds the lock`); draw(); return; }
+        if (!st.locked) { st.locked = true; st.holder = t; st.log.push(`thread ${name} acquires the lock`); }
+      }
+      if (pc === 0) { st.reg[t] = st.mem; st.log.push(`${name} reads count = ${st.mem}`); }
+      if (pc === 1) { st.reg[t]++; st.log.push(`${name} computes ${st.reg[t]} in its register`); }
+      if (pc === 2) { st.mem = st.reg[t]; st.log.push(`${name} writes count = ${st.mem}`); if (sync) { st.locked = false; st.holder = -1; st.log.push(`thread ${name} releases the lock`); } }
+      st.pc[t]++; draw();
+    }
+    $(".il-a").onclick = () => step(0); $(".il-b").onclick = () => step(1);
+    $(".il-reset").onclick = () => { reset(); draw(); };
+    $(".il-sync").onchange = () => { reset(); draw(); };
+    $(".il-bad").onclick = () => { reset(); [0, 1, 0, 1, 0, 1].forEach((t) => step(t)); };
+    reset(); draw();
   };
 
   function init() {
