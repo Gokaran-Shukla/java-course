@@ -45,7 +45,7 @@ def compile_run(src: str, stdin: str = "", timeout: int = 60) -> dict:
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "Example.java"
         f.write_text(src)
-        cp = subprocess.run(["javac", "-Xlint:all", "-encoding", "UTF-8", "-d", d, str(f)],
+        cp = subprocess.run(["javac", "-Xlint:all,-serial", "-encoding", "UTF-8", "-d", d, str(f)],
                             capture_output=True, text=True, env=ENV)
         if cp.returncode != 0:
             return {"compiled": False, "cerr": cp.stderr + cp.stdout}

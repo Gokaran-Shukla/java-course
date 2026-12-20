@@ -6,7 +6,7 @@ Reads content/NN-slug.md and produces a self-contained website in docs/ (GitHub 
 Custom syntax on top of Markdown
 --------------------------------
 Code fences
-    ```java          runnable + editable; must compile warning-free (javac -Xlint:all) and exit 0 (tools/check.py)
+    ```java          runnable + editable; must compile warning-free (javac -Xlint:all,-serial) and exit 0 (tools/check.py)
     ```java error    runnable; fails on purpose: a compile error or an uncaught exception
     ```java warn     runnable; compiles WITH a javac warning on purpose (the warning is the lesson)
     ```java exit     runnable; exits with a non-zero status on purpose

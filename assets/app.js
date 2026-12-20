@@ -83,7 +83,7 @@
     async run(src, { stdin = "", extra = [], timeoutMs = 60000 } = {}) {
       const j = await fetchJSON(`https://godbolt.org/api/compiler/${GODBOLT_ID}/compile`, {
         source: unpublic(src), lang: "java", allowStoreCodeDebug: false,
-        options: { userArguments: ["-Xlint:all"].concat(extra).join(" "), executeParameters: { args: [], stdin },
+        options: { userArguments: ["-Xlint:all,-serial"].concat(extra).join(" "), executeParameters: { args: [], stdin },
           compilerOptions: { executorRequest: true, skipAsm: true, overrides: [] },
           filters: { execute: true, binary: false }, tools: [], libraries: [] },
       }, timeoutMs);
