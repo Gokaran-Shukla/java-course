@@ -1,0 +1,24 @@
+{
+  "title": "Java Mastery: from first class to the JVM and production",
+  "upload_type": "lesson",
+  "description": "An exhaustive, interactive, open Java course in 29 modules (~260 hours). It starts with your first class and covers:",
+  "creators": [
+    {
+      "name": "Shukla, Gokaran",
+      "orcid": "0000-0001-9332-3332",
+    }
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Gokaran-Shukla/java-course",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://gokaran-shukla.github.io/java-course/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
